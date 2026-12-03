@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# Stand PS4 14.02 - revision 2026-11-18-2
+# Stand PS4 14.02 - GoldHEN only - revision 2026-12-03
 
 index.html
 jb.html
@@ -23,7 +23,6 @@ patchset-1350.bin
 patchset-1352.bin
 patchset-1400.bin
 patchset-1402.bin
-hen.bin
 goldhen.bin
 
 FALLBACK:
