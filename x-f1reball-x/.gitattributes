@@ -1,4 +1,4 @@
-* -text
-# Keep the GitHub language bar on the host page's own code.
-# Bundled exploit chains
-chains/** linguist-vendored
+﻿*.bin linguist-vendored
+*.png linguist-vendored
+host/*.js linguist-language=JavaScript
+host/*.html linguist-language=HTML
