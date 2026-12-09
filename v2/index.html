@@ -53,7 +53,7 @@
         if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
             if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
                 window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
+                window.location.href = "http://ps4.dpdns.org/webkitty";
             } else {
                 localStorage.setItem("dontHTTPS", "1");
             }
@@ -134,7 +134,7 @@
                 <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
             </div>
             <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                href="http://ps4.dpdns.org/webkitty/" style="text-decoration: none;">
                 <button
                     class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                     payloads using a PayLoader - External link</button>
@@ -421,7 +421,7 @@
                     </div>
                     <a hidden
                         class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
-                        href="http://webkitty.arabpixel.net/" style="text-decoration: none;">
+                        href="http://ps4.dpdns.org/webkitty/" style="text-decoration: none;">
                         <button
                             class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
                             payloads using a payload loader - External link</button>
