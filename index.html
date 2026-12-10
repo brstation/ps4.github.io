@@ -17,10 +17,15 @@ if (window.location.protocol === "http:") {
 <title>PS4 WEBKIT HOST</title>
 
 <style>
+/* =========================================
+   PS4 WEBKIT - ALTERNATIVE DESIGN
+   Visual clean / console dashboard
+   Lightweight CSS, no external resources
+   ========================================= */
 
-/* =========================
-   BASE
-   ========================= */
+* {
+    box-sizing: border-box;
+}
 
 html,
 body {
@@ -31,15 +36,15 @@ body {
 }
 
 body {
-    background: #0f141b;
-    color: #ffffff;
+    background-color: #111820;
+    background-image:
+        linear-gradient(rgba(145, 160, 176, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(145, 160, 176, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    color: #edf1f5;
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
 }
-
-/* =========================
-   PAGINA
-   ========================= */
 
 .wrapper {
     position: relative;
@@ -47,12 +52,9 @@ body {
     max-width: 1400px;
     margin: 0 auto;
     padding: 40px 25px 30px;
-    box-sizing: border-box;
 }
 
-/* =========================
-   BANNER DE ALERTA
-   ========================= */
+/* ALERTA */
 
 .alert {
     display: none;
@@ -60,11 +62,10 @@ body {
     max-width: 800px;
     margin: 0 auto 25px;
     padding: 14px 20px;
-    box-sizing: border-box;
-    background: #252d37;
-    border: 1px solid #596777;
-    border-radius: 12px;
-    color: #ffffff;
+    background: #202a35;
+    border: 1px solid #3b4856;
+    border-radius: 3px;
+    color: #edf1f5;
     font-size: 14px;
     line-height: 1.5;
     text-align: center;
@@ -73,54 +74,50 @@ body {
 .alert-title {
     display: block;
     margin-bottom: 4px;
-    color: #ffffff;
+    color: #a9bacb;
     font-size: 15px;
     font-weight: bold;
     letter-spacing: 1px;
 }
 
 .alert-message {
-    color: #c8d1dc;
+    color: #c0cad4;
 }
 
-/* =========================
-   BOTAO CREDITOS
-   ========================= */
+/* CREDITOS */
 
 .credits {
     position: absolute;
     top: 40px;
     right: 80px;
     padding: 9px 16px;
-    background: #46576b;
-    border: 1px solid #687b90;
-    border-radius: 9px;
-    color: #ffffff;
+    background: #202b37;
+    border: 1px solid #3d4b5a;
+    border-radius: 3px;
+    color: #d6dfe8;
     text-decoration: none;
     font-size: 13px;
     font-weight: bold;
     letter-spacing: 1px;
-    transition: 0.2s ease;
 }
 
-.credits:hover {
-    background: #596c81;
-    border-color: #7e91a5;
+.credits:hover,
+.credits:focus {
+    background: #2b3744;
+    border-color: #71869a;
     color: #ffffff;
-    transform: translateY(-2px);
 }
 
-/* =========================
-   CABECALHO
-   ========================= */
+/* CABECALHO */
 
 .header {
     margin-bottom: 38px;
 }
 
 .small {
+    display: inline-block;
     margin-bottom: 8px;
-    color: #8993a2;
+    color: #a0adba;
     font-size: 15px;
     letter-spacing: 3px;
     text-transform: uppercase;
@@ -137,7 +134,7 @@ h1 {
 .description {
     margin: 14px auto 0;
     max-width: 800px;
-    color: #aab4c1;
+    color: #b4bfca;
     font-size: 17px;
     line-height: 1.5;
 }
@@ -146,12 +143,10 @@ h1 {
     width: 65px;
     height: 3px;
     margin: 20px auto 0;
-    background: #ffffff;
+    background: #71869a;
 }
 
-/* =========================
-   IDIOMA
-   ========================= */
+/* IDIOMAS */
 
 .language {
     margin-top: 20px;
@@ -163,10 +158,10 @@ h1 {
     height: 50px;
     margin: 0 4px;
     padding: 0;
-    border: 1px solid #3b4552;
-    border-radius: 10px;
-    background: #202731;
-    color: #737e8e;
+    background: #19232e;
+    border: 1px solid #394755;
+    border-radius: 3px;
+    color: #9aa8b6;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 16px;
     font-weight: bold;
@@ -174,132 +169,127 @@ h1 {
 }
 
 .language button.active {
-    background: #303946;
-    border-color: #697585;
+    background: #354555;
+    border-color: #718397;
     color: #ffffff;
 }
 
-.language button:hover {
-    background: #3a4451;
-    border-color: #8995a5;
+.language button:hover,
+.language button:focus {
+    background: #2a3744;
+    border-color: #66798c;
     color: #ffffff;
-    transform: scale(1.10);
 }
 
-/* =========================
-   CONTAINER
-   ========================= */
+/* CARDS */
 
 .container {
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
     max-width: 1250px;
     margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
     align-items: stretch;
 }
 
-/* =========================
-   CARD
-   ========================= */
-
 .card {
     display: block;
+    position: relative;
     box-sizing: border-box;
-    width: 100%;
+    width: calc(25% - 14px);
     min-width: 0;
     min-height: 275px;
+    margin: 7px;
     padding: 28px 12px 25px;
-    background: #181f28;
-    border: 1px solid #2b3440;
-    border-radius: 16px;
+    overflow: hidden;
+    background: #18222d;
+    border: 1px solid #354250;
+    border-radius: 3px;
     color: #ffffff;
     text-decoration: none;
-    overflow: hidden;
 }
 
-.card:hover {
-    background: #202832;
-    border-color: #465363;
-    transform: translateY(-5px);
+/* Barra superior de identificacao */
+.card:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #52677c;
+    content: "";
 }
 
-/* =========================
-   IMAGEM
-   ========================= */
+.card:hover,
+.card:focus {
+    background: #202c38;
+    border-color: #566a7e;
+}
+
+/* IMAGENS */
 
 .card img {
+    display: block;
     width: 90px;
     height: 90px;
-    margin-bottom: 17px;
+    margin: 0 auto 17px;
     object-fit: contain;
 }
 
-.card:hover img {
-    transform: scale(1.08);
-}
-
-/* =========================
-   NOME
-   ========================= */
+/* TITULOS */
 
 .card h2 {
     margin: 0;
-    color: #ffffff;
+    color: #edf1f5;
     font-size: 20px;
     font-weight: bold;
-    letter-spacing: 0;
+    line-height: 1.25;
 }
 
-/* =========================
-   FIRMWARE
-   ========================= */
+/* FIRMWARE */
 
 .version {
     display: inline-block;
+    max-width: 100%;
     margin-top: 14px;
     padding: 8px 11px;
-    background: #252d37;
-    border-radius: 15px;
-    color: #e0e7ef;
+    background: #121b25;
+    border: 1px solid #303e4c;
+    border-radius: 3px;
+    color: #c1ccd7;
     font-size: 16px;
     font-weight: normal;
     white-space: nowrap;
 }
 
-/* =========================
-   OFFLINE
-   ========================= */
+/* STATUS */
 
 .select {
     display: block;
     margin-top: 21px;
-    color: #c0cbd9;
+    color: #91a8bd;
     font-size: 15px;
     font-weight: bold;
     letter-spacing: 0.3px;
     white-space: nowrap;
 }
 
-.card:hover .select {
-    color: #ffffff;
+.card:hover .select,
+.card:focus .select {
+    color: #bdcbd8;
 }
 
-/* =========================
-   AVISO INFERIOR
-   ========================= */
+/* AVISO INFERIOR */
 
 .bottom-notice {
     width: 100%;
     max-width: 1250px;
     margin: 32px auto 0;
     padding: 14px 20px 16px;
-    box-sizing: border-box;
-    background: #171d25;
-    border: 1px solid #303944;
-    border-radius: 12px;
-    color: #c8d1dc;
+    background: #18222c;
+    border: 1px solid #354250;
+    border-radius: 3px;
+    color: #bac4ce;
     text-align: left;
     font-size: 16px;
     line-height: 1.7;
@@ -309,34 +299,29 @@ h1 {
     display: block;
     margin-bottom: 10px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #303944;
-    color: #ffffff;
+    border-bottom: 1px solid #354250;
+    color: #e0e6ec;
     text-align: center;
     font-size: 20px;
     font-weight: bold;
 }
 
 .bottom-notice-message {
-    color: #aeb9c7;
+    color: #adb9c5;
 }
 
-/* =========================
-   RODAPE
-   ========================= */
+/* RODAPE */
 
 .footer {
     margin-top: 20px;
-    color: #78879a;
+    color: #8797a8;
     font-size: 13px;
     letter-spacing: 1px;
 }
 
-/* =========================
-   TELAS MENORES
-   ========================= */
+/* RESPONSIVIDADE */
 
 @media (max-width: 850px) {
-
     .wrapper {
         padding: 40px 12px 25px;
     }
@@ -350,12 +335,8 @@ h1 {
         font-size: 14px;
     }
 
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
     .card {
+        width: calc(50% - 14px);
         min-height: 245px;
         padding: 24px 12px 20px;
     }
@@ -392,12 +373,7 @@ h1 {
     }
 }
 
-/* =========================
-   CELULAR / TELA PEQUENA
-   ========================= */
-
 @media (max-width: 560px) {
-
     .credits {
         top: 70px;
         right: 12px;
@@ -410,13 +386,10 @@ h1 {
         padding-top: 35px;
     }
 
-    .container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-    }
-
     .card {
+        width: calc(50% - 8px);
         min-height: 225px;
+        margin: 4px;
         padding: 20px 8px 16px;
     }
 
@@ -458,12 +431,7 @@ h1 {
     }
 }
 
-/* =========================
-   TELA MUITO PEQUENA
-   ========================= */
-
 @media (max-width: 350px) {
-
     .wrapper {
         padding-top: 30px;
     }
