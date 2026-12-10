@@ -93,7 +93,13 @@ body {
     right: 80px;
     display: flex;
     align-items: center;
-    gap: 8px;
+}
+
+/* BOTAO APOIAR NO LADO OPOSTO */
+.donate {
+    position: absolute;
+    top: 40px;
+    left: 80px;
 }
 
 /* =========================
@@ -437,7 +443,11 @@ h1 {
     .top-actions {
         top: 70px;
         right: 12px;
-        gap: 6px;
+    }
+
+    .donate {
+        top: 70px;
+        left: 12px;
     }
 
     .credits,
@@ -507,7 +517,10 @@ h1 {
 
     .top-actions {
         right: 8px;
-        gap: 4px;
+    }
+
+    .donate {
+        left: 8px;
     }
 
     .credits,
@@ -579,16 +592,15 @@ h1 {
      BOTAO CREDITOS
      ========================= -->
 
+<a
+    class="donate"
+    id="donateLink"
+    href="#"
+    data-i18n="donate">
+    ♥ SUPPORT THIS PROJECT
+</a>
+
 <div class="top-actions">
-
-    <a
-        class="donate"
-        id="donateLink"
-        href="#"
-        data-i18n="donate">
-        ♥ SUPPORT THIS PROJECT
-    </a>
-
     <a
         class="credits"
         id="creditsLink"
@@ -596,7 +608,6 @@ h1 {
         data-i18n="credits">
         CREDITS
     </a>
-
 </div>
 
 <!-- =========================
