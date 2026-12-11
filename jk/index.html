@@ -1,0 +1,107 @@
+<!doctype html>
+<html class="shell" lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4JB // AURORA SHELL</title>
+<link rel="stylesheet" href="aurora.css">
+</head>
+<body>
+<div class="fx-grid" aria-hidden="true"></div>
+<div class="fx-glow" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+
+<div class="frame">
+
+  <header class="hud-top">
+    <div class="hud-id"><span class="led"></span><b>PS4JB</b><em>AURORA SHELL</em></div>
+    <div class="hud-meta">FW <b>12.00—14.02</b> <span>|</span> <a href="https://github.com/JoppeLe" target="_blank" rel="noopener">JoppeLe ↗</a></div>
+  </header>
+
+  <main class="body-grid">
+
+    <section class="hero">
+      <div class="hero-kicker">[ KERNEL INTERFACE / READY ]</div>
+      <div class="hero-title">AURORA<span>SHELL</span></div>
+      <div class="hero-sub">One console. Eight firmware targets. Full control.</div>
+      <div class="hero-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+
+    <section class="gauge" aria-hidden="true">
+      <div class="gauge-ring">
+        <div class="gauge-inner"><b>JB</b><small>ONLINE</small></div>
+      </div>
+      <div class="gauge-ticks"><span>01</span><span>02</span><span>03</span><span>04</span></div>
+    </section>
+
+    <section class="deck">
+
+      <div class="deck-head"><span>OPERATOR DECK</span><span class="deck-dots">◆ ◆ ◆</span></div>
+
+      <form class="pick" id="pick">
+        <div class="hidden-radios">
+          <label><input type="radio" name="payload" value="hen"></label>
+          <label><input type="radio" name="payload" value="goldhen" checked></label>
+        </div>
+
+        <div class="section-label">01 / TARGET</div>
+        <div class="targets">
+          <button type="button" class="target" data-target="hen">
+            <span class="t-num">01</span>
+            <span class="t-name">ps4-hen</span>
+            <span class="t-tag">STANDARD</span>
+            <span class="t-bar"></span>
+          </button>
+          <button type="button" class="target active" data-target="goldhen">
+            <span class="t-num">02</span>
+            <span class="t-name">GoldHEN</span>
+            <span class="t-tag">FULL SUITE</span>
+            <span class="t-bar"></span>
+          </button>
+        </div>
+
+        <div class="section-label">02 / MODE</div>
+        <button type="button" class="mode" id="autoToggle">
+          <span class="mode-label">AUTOSTART</span>
+          <span class="mode-track"><i></i></span>
+          <span class="mode-state">OFF</span>
+        </button>
+        <input type="checkbox" id="auto" class="hidden-check">
+
+        <div id="lock" class="signal" aria-hidden="true"></div>
+        <p class="signal-text" id="lockCaption">locked</p>
+
+        <button class="execute" type="submit"><span>▶</span> EXECUTE SEQUENCE</button>
+        <div class="readout"><p class="count" id="count"></p><p class="count" id="cache" aria-live="polite"></p></div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="hud-foot">
+    <span>By: <b>JoppeLe</b></span>
+    <a href="https://github.com/JoppeLe" target="_blank" rel="noopener">github.com/JoppeLe</a>
+    <span>AURORA // END OF LINE</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var radios=document.querySelectorAll('input[name="payload"]');
+  var cards=document.querySelectorAll('.target');
+  cards.forEach(function(c){
+    c.addEventListener('click',function(){
+      cards.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      radios.forEach(function(r){if(r.value===c.getAttribute('data-target'))r.checked=true;});
+    });
+  });
+  var box=document.getElementById('auto');
+  var tog=document.getElementById('autoToggle');
+  function sync(){tog.classList.toggle('on',box.checked);tog.querySelector('.mode-state').textContent=box.checked?'ON':'OFF';}
+  tog.addEventListener('click',function(){box.checked=!box.checked;sync();});
+  sync();
+})();
+</script>
+<script src="launch.js"></script>
+</body>
+</html>
