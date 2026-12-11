@@ -8,7 +8,7 @@ Open the browser on your PS4 and go to https://ps4.dpdns.org
 
 ## Credits
 
-- **[brstation](https://github.com/brstation/ps4.github.io)** — project repository on GitHub.
+- **[brstation](https://github.com/brstation/ps4.github.io)** — project repository.
 - **Jordy** — SLOPKIT, the PS5 webkit.
 - **GoldHEN team** — `payload.bin` is
   [GoldHEN](https://github.com/GoldHEN/GoldHEN), redistributed unmodified.
