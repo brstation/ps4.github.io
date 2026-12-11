@@ -1,20 +1,30 @@
 /*
- * Wobkot PS4 Host - interface simplificada.
- * Mantém a sequência original e inicia somente por ação do usuário
- * ou pela inicialização automática configurada na página.
+ * Wobkot PS4 Host
+ * Exploit com inicialização manual ou automática.
+ * Envio automático de payload ao GoldHEN BinLoader.
  */
+
 var STORAGE_KEY = 'wobkot-user-settings';
 var settings = { autoStart: false, delay: 5 };
 var exploitStarted = false;
 var autoStartTimer = null;
 var ui = {};
 
+// ======================================
+// Configurações
+// ======================================
+
 function loadSettings() {
   try {
     var saved = localStorage.getItem(STORAGE_KEY);
+
     if (saved) {
       var parsed = JSON.parse(saved);
-      if (typeof parsed.autoStart === 'boolean') settings.autoStart = parsed.autoStart;
+
+      if (typeof parsed.autoStart === 'boolean') {
+        settings.autoStart = parsed.autoStart;
+      }
+
       if (typeof parsed.delay === 'number' && isFinite(parsed.delay)) {
         settings.delay = Math.max(0, Math.min(60, Math.round(parsed.delay)));
       }
@@ -34,6 +44,10 @@ function renderSettings() {
   ui.autoBtn.setAttribute('aria-pressed', settings.autoStart ? 'true' : 'false');
   ui.delayValue.textContent = settings.delay + ' s';
 }
+
+// ======================================
+// Interface
+// ======================================
 
 function showHome() {
   ui.home.style.display = 'block';
@@ -63,6 +77,10 @@ function cancelAutoStart() {
     autoStartTimer = null;
   }
 }
+
+// ======================================
+// Logger
+// ======================================
 
 var logger = {
   verbose: false,
@@ -95,14 +113,21 @@ window.onunhandledrejection = function (event) {
   logger.error(err && err.message ? err.message : String(err));
 };
 
+// ======================================
+// Carregamento de arquivos
+// ======================================
+
 function load_script(src) {
   return new Promise(function (resolve, reject) {
     var script = document.createElement('script');
+
     script.src = src;
     script.onload = resolve;
+
     script.onerror = function () {
       reject(new Error('Falha ao carregar: ' + src));
     };
+
     document.head.appendChild(script);
   });
 }
@@ -118,8 +143,40 @@ async function load_file(src) {
   return new Uint8Array(buf);
 }
 
+// ======================================
+// GoldHEN BinLoader
+// ======================================
+
+var GOLDHEN_PAYLOADER_URL = 'http://127.0.0.1:9090/';
+var GOLDHEN_PAYLOAD_PATH = 'src/payloads/payload.bin';
+
+async function sendPayloadSilently(payloadPath) {
+  try {
+    var payload = await load_file(payloadPath);
+
+    if (!payload || payload.length === 0) {
+      return false;
+    }
+
+    await fetch(GOLDHEN_PAYLOADER_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      body: payload
+    });
+
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 window.load_script = load_script;
 window.load_file = load_file;
+window.sendPayloadSilently = sendPayloadSilently;
+
+// ======================================
+// Sequência do exploit
+// ======================================
 
 async function runExploit() {
   await load_script('src/misc.js');
@@ -134,11 +191,17 @@ async function runExploit() {
 
   await load_script('src/ps4/impl.js');
   await load_script('src/userland.js');
+
   await userland_main();
 
   await load_script('src/kernel.js');
+
   await kernel_main();
 }
+
+// ======================================
+// Execução principal + envio automático
+// ======================================
 
 async function startExploit() {
   if (exploitStarted) return;
@@ -156,6 +219,10 @@ async function startExploit() {
   try {
     await runExploit();
 
+    // Envia o payload automaticamente após o exploit.
+    // Nenhuma mensagem é exibida na interface.
+    await sendPayloadSilently(GOLDHEN_PAYLOAD_PATH);
+
     setStatus(
       'Processo concluído',
       'Voltando ao início...',
@@ -172,6 +239,10 @@ async function startExploit() {
     );
   }
 }
+
+// ======================================
+// Inicialização automática
+// ======================================
 
 function scheduleAutoStart() {
   cancelAutoStart();
@@ -192,6 +263,10 @@ function scheduleAutoStart() {
     startExploit();
   }, settings.delay * 1000);
 }
+
+// ======================================
+// Inicialização da interface
+// ======================================
 
 function initWobkotUI() {
   ui.home = document.getElementById('home-view');
@@ -233,9 +308,7 @@ function initWobkotUI() {
     saveSettings();
     renderSettings();
 
-    if (settings.autoStart) {
-      scheduleAutoStart();
-    }
+    if (settings.autoStart) scheduleAutoStart();
   });
 
   ui.plus.addEventListener('click', function () {
@@ -244,9 +317,7 @@ function initWobkotUI() {
     saveSettings();
     renderSettings();
 
-    if (settings.autoStart) {
-      scheduleAutoStart();
-    }
+    if (settings.autoStart) scheduleAutoStart();
   });
 
   ui.back.addEventListener('click', showHome);
