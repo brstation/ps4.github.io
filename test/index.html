@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" manifest="Cache.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wobkot PS4 Host</title>
+<script>
+(function () {
+  try {
+    if (window.applicationCache &&
+        window.applicationCache.status === window.applicationCache.UNCACHED) {
+      window.location.replace("cache.html");
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0c0f14;color:#eef2f7;font:16px/1.45 Arial,sans-serif}
+body{min-height:100vh;display:flex;flex-direction:column;overflow:hidden}
+#Header{text-align:center;padding:25px 16px 12px}
+#Header h1{font-size:30px;line-height:1.2;margin:0;color:#f0f3f8;font-weight:700}
+#Header p{margin:7px 0 0;color:#8794a5;font-size:14px}
+#main-content{width:100%;max-width:680px;margin:0 auto;padding:12px 20px 76px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.panel{background:#131a24;border:1px solid #263344;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#home-view,#run-view{width:100%}
+#run-view{display:none}
+.eyebrow{font-size:12px;letter-spacing:1.5px;color:#8192a8;text-align:center;margin:0 0 12px}
+#ready-title{font-size:23px;text-align:center;margin:0 0 7px}
+#ready-sub{font-size:14px;color:#9aa8b9;text-align:center;margin:0 0 22px}
+button{font:inherit;cursor:pointer;border:0}
+#startBtn{width:100%;min-height:66px;border-radius:10px;background:#345b87;color:#fff;font-size:21px;font-weight:700;letter-spacing:.3px;box-shadow:inset 0 1px rgba(255,255,255,.08)}
+#startBtn:focus,#autoBtn:focus,.stepper button:focus,#backBtn:focus{outline:3px solid #e7c77f;outline-offset:3px}
+#startBtn:active{background:#29496e}
+.section{border-top:1px solid #293545;margin-top:22px;padding-top:18px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.setting-title{font-size:15px;font-weight:700;color:#e2e8f0}
+.setting-help{font-size:12px;color:#8492a4;margin-top:3px}
+#autoBtn{min-width:112px;padding:10px 13px;border-radius:8px;background:#293442;color:#cbd5e1;font-size:13px;font-weight:700}
+#autoBtn.enabled{background:#244b35;color:#b9f2ca}
+.delay-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:19px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:42px;height:42px;border-radius:8px;background:#263447;color:#f1f5f9;font-size:25px;line-height:1}
+#delayValue{min-width:82px;text-align:center;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+#status{font-size:16px;text-align:center;color:#dbe6f2;margin:0 0 8px}
+#statusDetail{font-size:13px;color:#91a0b2;text-align:center;min-height:20px;margin:0 0 20px}
+#runMark{width:46px;height:46px;border:3px solid #40536b;border-top-color:#8bb8e8;border-radius:50%;margin:0 auto 18px;animation:spin 1s linear infinite}
+#runMark.done{animation:none;border-color:#54b978}
+#backBtn{width:100%;padding:14px;border-radius:9px;background:#263447;color:#e5edf7;font-size:16px;font-weight:700}
+.hidden{display:none!important}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:12px 8px;background:rgba(12,15,20,.96);color:#778496;font-size:12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-height:520px){#Header{padding:10px 12px 4px}#main-content{padding-top:4px;padding-bottom:54px}.panel{padding:14px}#startBtn{min-height:52px}.section{margin-top:12px;padding-top:12px}}
+</style>
+</head>
+<body>
+<header id="Header">
+  <h1>Wobkot</h1>
+  <p>PlayStation 4 WebKit &amp; Kernel Exploit Host</p>
+</header>
+
+<main id="main-content">
+  <section id="home-view" class="panel">
+    <p class="eyebrow">PS4 EXPLOIT HOST</p>
+    <h2 id="ready-title">Pronto para iniciar</h2>
+    <p id="ready-sub">Inicie o processo manualmente ou configure a inicialização automática.</p>
+    <button id="startBtn" type="button">INICIAR EXPLOIT</button>
+
+    <div class="section">
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Inicialização automática</div>
+          <div class="setting-help">Executar ao abrir esta página</div>
+        </div>
+        <button id="autoBtn" type="button" aria-pressed="false">DESATIVADO</button>
+      </div>
+      <div class="delay-row">
+        <div>
+          <div class="setting-title">Delay de inicialização</div>
+          <div class="setting-help">Tempo antes de iniciar automaticamente</div>
+        </div>
+        <div class="stepper">
+          <button id="minusBtn" type="button" aria-label="Diminuir delay">−</button>
+          <span id="delayValue">5 s</span>
+          <button id="plusBtn" type="button" aria-label="Aumentar delay">+</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="run-view" class="panel" aria-live="polite">
+    <div id="runMark"></div>
+    <h2 id="status">Preparando exploit...</h2>
+    <p id="statusDetail">Aguarde e não feche esta página.</p>
+    <button id="backBtn" class="hidden" type="button">VOLTAR AO INÍCIO</button>
+  </section>
+</main>
+
+<footer>Designed by Karo Sharifi</footer>
+<script src="src/main.js" defer></script>
+</body>
+</html>
