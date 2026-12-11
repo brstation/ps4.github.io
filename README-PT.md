@@ -7,7 +7,7 @@ Uma coleção de hosts de exploits WebKit do PlayStation 4 e seus forks, hospeda
 Abra o navegador no seu PS4 e acesse https://ps4.dpdns.org
 
 ## Créditos
-- **[brstation](https://github.com/brstation/ps4.github.io) — Repositório do projeto no GitHub.
+- **[brstation](https://github.com/brstation/ps4.github.io)** — Repositório do projeto no GitHub.
 - **Jordy** — SLOPKIT, o WebKit do PS5.
 - **Equipe GoldHEN** — `payload.bin` é o
   [GoldHEN](https://github.com/GoldHEN/GoldHEN), redistribuído sem modificações.
