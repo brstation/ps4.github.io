@@ -235,17 +235,3 @@ hr {
     border-color: #f0b944;
     box-shadow: 0 0 12px rgba(210, 145, 20, 0.4);
 }
-
-@media (orientation: portrait) {
-
-    body {
-        background-size: 100% 100%, 100% 780px;
-        background-position: center top, center top;
-        background-repeat: no-repeat, no-repeat;
-    }
-
-    body::before {
-        background-size: 100% 58vw;
-        background-position: center 4vw;
-    }
-}
