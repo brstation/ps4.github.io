@@ -72,6 +72,7 @@ h1 {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-weight: normal;
     letter-spacing: 0;
+    text-shadow: 0.1em 0.1em black;
     font-size: 25px;
     color: white;
 }
