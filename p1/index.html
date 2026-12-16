@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<title></title>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--bg:#050505;--panel:#0b0b0b;--line:#242424;--muted:#777;--white:#f5f5f5;--green:#b8ff5c;--amber:#ffd166;--red:#ff6262}
+html,body{min-height:100%;background:var(--bg);color:var(--white);font:14px/1.65 "Courier New",Courier,monospace}
+body{display:flex;align-items:center;justify-content:center;padding:32px 18px;
+background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:32px 32px}
+#w{width:100%;max-width:560px;padding:30px;background:linear-gradient(145deg,#101010,#070707);border:1px solid #292929;position:relative;box-shadow:0 24px 90px #000,0 0 0 1px #ffffff08}
+#w:before{content:"";position:absolute;left:-1px;top:-1px;width:72px;height:2px;background:var(--green)}
+.brand{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:#eee;margin-bottom:28px;display:flex;align-items:center;gap:12px}
+.brand:before{content:"";display:inline-block;width:8px;height:8px;background:var(--green);box-shadow:0 0 14px #b8ff5c88}
+.brand{font-weight:bold}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:42px;padding:8px 12px;border:1px solid #1c1c1c;background:#090909;margin:7px 0}
+.lbl{color:#777;white-space:nowrap;min-width:86px;text-transform:uppercase;font-size:11px;letter-spacing:.12em}
+.val{text-align:right;word-break:break-word;color:#eee}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.ok{color:var(--green)!important}.warn{color:var(--amber)!important}.err{color:var(--red)!important}.dim{color:#777!important}
+#picker{margin-top:25px;display:none}
+.ptitle{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-bottom:15px;text-align:center}
+.btns{display:flex;gap:12px}
+.btn{flex:1;min-height:48px;padding:14px 12px;background:var(--white);color:#050505;border:1px solid var(--white);font:bold 12px/1.2 "Courier New",Courier,monospace;cursor:pointer;text-transform:uppercase;letter-spacing:.14em;text-align:center;transition:background .18s,border-color .18s,color .18s,transform .18s}
+.btn:hover:not(:disabled){background:var(--green);border-color:var(--green);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--white);border-color:#3a3a3a}
+.btn.ghost:hover:not(:disabled){background:#171717;border-color:#aaa;color:#fff}
+.btn:focus:not(:disabled),.btn.ghost:focus:not(:disabled){outline:2px solid var(--green);outline-offset:3px}
+.btn:disabled{background:#181818;color:#555;border-color:#222;cursor:not-allowed}
+#note{margin-top:18px;font-size:10px;color:#666;min-height:18px;text-align:center;letter-spacing:.08em}
+@media(max-width:480px){#w{padding:22px 17px}.brand{font-size:11px;letter-spacing:.18em}.row{padding:8px;font-size:12px}.btns{gap:8px}.btn{font-size:11px;padding:13px 7px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="w">
+  <div class="brand">
+   
+  </div>
+  <div class="row"><span class="lbl">Firmware</span><span class="val" id="v-fw">detecting...</span></div>
+  <div class="row"><span class="lbl">Support</span><span class="val" id="v-sup">&mdash;</span></div>
+  <div class="row"><span class="lbl">Status</span><span class="val" id="v-st">detecting firmware...</span></div>
+  <div class="row"><span class="lbl">Cache</span><span class="val" id="v-cache">&mdash;</span></div>
+  <hr>
+
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+  <div id="note"></div>
+</div>
+
+<script>
+(function () {
+    function $(id) { return document.getElementById(id); }
+    function set(id, txt, cls) {
+        var e = $(id);
+        if (e) {
+            e.textContent = txt;
+            e.className = "val" + (cls ? " " + cls : "");
+        }
+    }
+    function setState(t, c) {
+        var cls = c === "warn" ? "warn" : c === "bad" ? "err" : c === "ok" ? "ok" : "";
+        set("v-st", t, cls);
+    }
+    function setCache(t, ok) {
+        set("v-cache", t, ok ? "ok" : "dim");
+    }
+
+    var params = new URLSearchParams(location.search);
+    /* Every row js/ps4_offsets.js carries, and which kernel stage drives it:
+         10.01-12.02  lapse      (js/chain_lapse.js, 11.52 aliases 11.50)
+         12.50-12.52  poops      (js/chain_poops.js)
+         13.00-13.52  this page  (js/jb.js)
+         14.00-14.02  afterglow  (js/afterglow.js, 14.02 uses goldhen_1402.bin / hen_1404.bin)
+         14.04        afunix     (js/chain_afunix.js + js/stages/, goldhen_1404.bin / hen_1404.bin)
+       13.00 is not poops here: its row has the full kernel table and is
+       proven through the aio chain this page already runs.
+       12.20-12.49 are absent on purpose -- lapse ends at 12.02 and poops
+       starts at 12.50, so nothing drives them. */
+    var SUPPORTED = {
+        1001: 1, 1100: 1, 1150: 1, 1152: 1, 1200: 1, 1202: 1,
+        1250: 1, 1252: 1,
+        1300: 1, 1302: 1, 1304: 1, 1350: 1, 1352: 1, 1400: 1, 1402: 1, 1404: 1,
+    };
+
+    var key = null, fwnum = null;
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (m) {
+        var ms = parseInt(m[2], 16).toString(16);
+        if (ms.length < 2) ms = "0" + ms;
+        key = m[1] + "." + ms;
+        fwnum = parseInt(m[1], 10) * 100 + parseInt(ms, 10);
+    }
+
+    var forced = params.get("force") === "1";
+    var supported = forced || (fwnum !== null && SUPPORTED[fwnum] === 1);
+
+    set("v-fw", key || "Not a PS4", key ? "ok" : "err");
+    set("v-sup", supported ? "Supported" : "Not supported", supported ? "ok" : "err");
+
+    function go(payload) {
+        setState("Loading jailbreak...", "warn");
+        var options = new URLSearchParams(location.search || location.hash.slice(1));
+        if (payload) options.set("payload", payload);
+        var query = options.toString();
+        location.replace("load.html" + (query ? "#" + query : ""));
+    }
+
+    function showPicker(isSupported) {
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        container.innerHTML = "";
+
+        if (!isSupported) {
+            setState("Unsupported firmware", "err");
+            ptitle.textContent = "Unsupported (" + (key || "unknown") + ")";
+
+            var btn = document.createElement("button");
+            btn.className = "btn ghost";
+            btn.textContent = "Run Anyway";
+            btn.onclick = function () { go(); };
+            container.appendChild(btn);
+            btn.focus();
+        } else {
+            setState("Ready", "ok");
+            ptitle.textContent = "Choose Payload (Press X)";
+
+            /* ── GoldHEN (default, always focused first) ── */
+            var btnGH = document.createElement("button");
+            btnGH.className = "btn";
+            btnGH.textContent = "GoldHEN";
+            btnGH.setAttribute("tabindex", "1");
+            btnGH.onclick = function () { go("goldhen"); };
+
+            /* ── HEN (only reachable by navigating right / sliding pad) ── */
+            var btnHen = document.createElement("button");
+            btnHen.className = "btn ghost";
+            btnHen.textContent = "HEN";
+            btnHen.setAttribute("tabindex", "2");
+            btnHen.onclick = function () { go("hen"); };
+
+            container.appendChild(btnGH);
+            container.appendChild(btnHen);
+
+            /*
+             * Focus GoldHEN immediately. Pressing X on the PS4 controller
+             * fires the focused button immediately.
+             */
+            btnGH.focus();
+
+            var note = $("note");
+            if (note) { note.textContent = ""; }
+
+            /*
+             * Keyboard trap: arrow-key / D-pad navigation between
+             * the two buttons so the PS4 controller works correctly.
+             */
+            function handleNav(e) {
+                var focused = document.activeElement;
+                if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+                    e.preventDefault();
+                    if (focused === btnGH && !btnHen.disabled) { btnHen.focus(); }
+                } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+                    e.preventDefault();
+                    if (focused === btnHen && !btnGH.disabled) { btnGH.focus(); }
+                }
+            }
+
+            btnGH.addEventListener("keydown", handleNav);
+            btnHen.addEventListener("keydown", handleNav);
+        }
+    }
+
+    function promptReload() {
+        setState("Update Ready", "warn");
+        var picker = $("picker");
+        var container = $("btn-container");
+        var ptitle = $("picker-title");
+
+        picker.style.display = "block";
+        ptitle.textContent = "Cache Updated";
+        container.innerHTML = "";
+
+        var btn = document.createElement("button");
+        btn.className = "btn";
+        btn.textContent = "Reload Page";
+        btn.onclick = function () { location.reload(); };
+        container.appendChild(btn);
+        btn.focus();
+    }
+
+    var ac = window.applicationCache;
+
+    function cacheReady() {
+        setCache("cached -- offline ready", true);
+        showPicker(supported);
+    }
+    function cacheError() {
+        if (ac.status === ac.IDLE) return cacheReady();
+        setCache("cache unavailable -- reconnect and reload", false);
+        showPicker(supported);
+    }
+    function cacheUpdated() {
+        try { ac.swapCache(); } catch (e) {}
+        setCache("update downloaded", true);
+        promptReload();
+    }
+    function cacheDownloading() {
+        setCache("caching for offline...", false);
+        $("picker").style.display = "none";
+    }
+
+    if (!ac) {
+        setCache("offline caching not supported", false);
+        showPicker(supported);
+    } else {
+        ac.addEventListener("downloading", cacheDownloading, false);
+        ac.addEventListener("progress", function (e) {
+            if (e && e.total) setCache("caching " + Math.round(e.loaded / e.total * 100) + "%", false);
+        }, false);
+        ac.addEventListener("cached",      cacheReady,    false);
+        ac.addEventListener("noupdate",    cacheReady,    false);
+        ac.addEventListener("updateready", cacheUpdated,  false);
+        ac.addEventListener("error",       cacheError,    false);
+        ac.addEventListener("obsolete",    cacheError,    false);
+
+        if      (ac.status === ac.UPDATEREADY)  cacheUpdated();
+        else if (ac.status === ac.IDLE)         cacheReady();
+        else if (ac.status === ac.DOWNLOADING)  cacheDownloading();
+        else if (!navigator.onLine || ac.status === ac.OBSOLETE) cacheError();
+        else setCache("checking cache...", false);
+    }
+})();
+</script>
+</body>
+</html>
