@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FW 14.04</title>
+<style>
+  *{-webkit-box-sizing:border-box;box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
+    font:18px/1.55 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  #state,#out{display:none!important}
+  main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
+  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
+  #gobtn{margin-top:30px;width:70vw;max-width:420px;padding:28px 12px;
+    border:1px solid #3f7d69;border-radius:14px;background:#101a20;
+    color:#65e6b3;font-size:42px;font-weight:bold;letter-spacing:3px}
+  #gobtn:focus{outline:3px solid #65e6b3}
+  #gobtn[disabled]{color:#9aa6b2;border-color:#39454f}
+  #gobtn.done{color:#62e28e;border-color:#2f8151}
+  #gobtn.bad{color:#ff756d;border-color:#7a3834}
+  #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
+    border-radius:3px;overflow:hidden}
+  #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
+  #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
+  #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
+    font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
+  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
+</style>
+</head>
+<body>
+<div id="state"></div><div id="out"></div>
+<main>
+  <h1>FW 14.04</h1>
+  <button id="gobtn" disabled>WAIT</button>
+  <div id="rail"><div id="fill"></div></div>
+  <div id="gostat"></div>
+</main>
+
+<script>
+/* ES5 ONLY on purpose: this runs before anything else on the console.
+   ---------------------------------------------------------------------
+   THE ADDRESS BAR.
+   The bootstrap reads its settings out of location.search, and it is never
+   edited here, so they have to be in the URL when the module loads:
+     chain_afunix.js  repl, verbose, h1, primattempts
+     core.js          slots          <- 5000000 is MEASURED; 500000 gives
+                                        source-covered=false and ADDROF-FAIL
+   They are therefore pushed in with history.replaceState -- no navigation,
+   no second page load -- and taken straight back out again the moment the
+   console's own REPL is up. Waiting for the REPL is not a guess: it only
+   comes up after the whole primitive is built, so every one of those reads
+   is long past by then. (`auto` is NOT read by anything in the chain; the
+   old 14.02 page invented it for its own redirect, which is why there is no
+   redirect here at all.) */
+(function(){
+  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3";
+  var BARE = location.pathname;
+  function set(q){
+    try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
+  }
+  if(location.search.indexOf("slots=")<0) set(Q);
+  window.__cleanBar = function(){ set(""); };
+})();
+</script>
+
+<script>
+(function(){
+  var b=document.getElementById("gobtn"),s=document.getElementById("gostat"),
+      f=document.getElementById("fill"),armed=false,pressed=false;
+
+  function get(u,cb){
+    var x=new XMLHttpRequest();
+    x.open("GET",u+(u.indexOf("?")<0?"?":"&")+"_="+(+new Date()),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+      cb(x.status,j);
+    };
+    try{x.send(null);}catch(e){cb(0,null);}
+  }
+
+  /* ARMING. Not pressable until the console's own REPL is long-polling
+     GET /cmd -- that is what executes the stages, so arming on anything
+     else would queue work nothing is listening for. */
+  var waited=0,arm=setInterval(function(){
+    waited+=1000;
+    get("/jbstat",function(st,j){
+      if(j&&j.page_alive&&!armed&&!pressed){
+        armed=true;clearInterval(arm);
+        if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
+        b.disabled=false;b.textContent="JB";s.textContent="";
+        try{b.focus();}catch(e){}
+      }
+    });
+    if(waited>240000&&!armed){
+      clearInterval(arm);b.className="bad";s.className="bad";
+      s.textContent="primitive did not come up - cold boot and reload";
+    }
+  },1000);
+
+  b.onclick=function(){
+    if(b.disabled||pressed)return;
+    pressed=true;b.disabled=true;b.textContent="RUN";
+    s.className="";s.textContent="";
+    get("/jb",function(st,j){
+      if(!j||!j.ok){
+        b.className="bad";s.className="bad";
+        s.textContent=(j&&j.why)||("http "+st);
+        return;
+      }
+      var poll=setInterval(function(){
+        get("/jbstat",function(st2,k){
+          if(!k)return;
+          var tot=k.total||7;
+          f.style.width=Math.round((k.step||0)/tot*100)+"%";
+          if(k.state==="running"){
+            b.textContent="RUN "+(k.step||0)+"/"+tot;
+            s.textContent=k.phase||"";
+          }else if(k.state==="done"){
+            clearInterval(poll);
+            f.className="done";f.style.width="100%";
+            b.className="done";b.textContent="DONE";
+            s.className="ok";s.textContent="";
+          }else if(k.state==="failed"){
+            clearInterval(poll);
+            f.className="bad";b.className="bad";b.textContent="STOP";
+            s.className="bad";s.textContent=k.err||"stopped";
+          }
+        });
+      },1000);
+    });
+  };
+})();
+</script>
+
+<script>
+(function(){
+  var m=document.createElement("script");m.type="module";
+  m.src="./chain_afunix.js?v=fw1404-jb2";document.body.appendChild(m);
+})();
+</script>
+</body>
+</html>
