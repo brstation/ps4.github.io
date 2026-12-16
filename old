@@ -561,58 +561,6 @@ h1 {
 
 <div class="container">
 
-    <!-- SAUDIDOS -->
-
-    <a class="card" href="http://ps4.dpdns.org/saudidos/index.html">
-
-        <img
-            src="./img/saudidos.webp"
-            alt="saudidos">
-
-        <h2>
-            Fork SaudiDos
-        </h2>
-
-        <span
-            class="version"
-            data-i18n="firmwaresaudidos">
-            Firmware: 14.04
-        </span>
-
-        <span
-            class="select"
-            data-i18n="exploit">
-            EXPLOIT
-        </span>
-
-    </a>
-
-    <!-- GAMERREADY -->
-
-    <a class="card" href="http://ps4.dpdns.org/op1/index.html">
-
-        <img
-            src="./img/gr.webp"
-            alt="op1">
-
-        <h2>
-            Fork GamerReady
-        </h2>
-
-        <span
-            class="version"
-            data-i18n="firmwareop1">
-            Firmware: 10.01 - 14.04
-        </span>
-
-        <span
-            class="select"
-            data-i18n="offline">
-            OFFLINE MODE (CACHED)
-        </span>
-
-    </a>
-
     <!-- WEBKITTY -->
 
     <a class="card" href="http://ps4.dpdns.org/webkitty/index.html">
@@ -1070,12 +1018,6 @@ var translations = {
 
         description:
             "Selecione o exploit compatível com a versão de firmware do seu PS4.",
-       
-        firmwaresaudidos:
-            "Firmware: 14.04",
-
-        firmwareop1:
-            "Firmware: 10.01 - 14.04",
 
         firmwareWebKitty:
             "Firmware: 4.50 - 14.02",
@@ -1153,12 +1095,6 @@ var translations = {
         description:
             "Select the exploit compatible with your PS4 firmware version.",
             
-        firmwaresaudidos:
-            "Firmware: 14.04",
-
-        firmwareop1:
-            "Firmware: 10.01 - 14.04",
-
         firmwareWebKitty:
             "Firmware: 4.50 - 14.02",
 
@@ -1234,12 +1170,6 @@ var translations = {
 
         description:
             "Selecciona el exploit compatible con la versión de firmware de tu PS4.",
-
-        firmwaresaudidos:
-            "Firmware: 14.04",
-
-        firmwareop1:
-            "Firmware: 10.01 - 14.04",
 
         firmwareWebKitty:
             "Firmware: 4.50 - 14.02",
