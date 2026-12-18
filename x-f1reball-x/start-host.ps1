@@ -1,4 +1,4 @@
-﻿# Local HTTP host for PS4 9.00-14.02 (Wobkot chain).
+﻿# Local HTTP host for PS4 9.00-14.04 (Wobkot chain).
 # Serves the host/ folder. On the console browser open the printed http:// URL.
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -58,7 +58,6 @@ Write-Host "Serving $hostDir"
 Write-Host ""
 Write-Host "Console browser (HTTP):"
 Write-Host "  http://${ip}:${port}/"
-Write-Host "  http://${ip}:${port}/cache.html"
 Write-Host "  http://${ip}:${port}/index.html"
 Write-Host ""
 Write-Host "Ctrl+C to stop."

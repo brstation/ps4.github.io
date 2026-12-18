@@ -1,10 +1,11 @@
-﻿<!doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title></title>
+<title>PS4 9.00-14.04 Jailbreak</title>
 <style>
+/* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
 *{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -68,15 +69,17 @@ body{
   cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.28);
 }
 #run:disabled{opacity:.75;cursor:default}
+button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
+.settings .mini{cursor:pointer}
 #run.retry{background:#ffd000;background:-webkit-linear-gradient(0deg,#ffd000,#ffe566);background:linear-gradient(90deg,#ffd000,#ffe566)}
-#sub{margin:.55rem 0 0;color:#d7e2ff;font-size:.86rem;font-weight:700}
+#sub{margin:.55rem 0 0;color:#d7e2ff;font-size:.95rem;font-weight:700}
 #homeInfo{
   width:min(720px,100%);margin:.6rem auto 0;padding:.75rem 1.4rem .7rem;text-align:center;
   background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
   box-shadow:0 6px 20px rgba(0,0,0,.22);
 }
 #homeInfo .label,#loaderInfo .label{
-  margin:0 0 .4rem;font-size:.78rem;font-weight:800;letter-spacing:.14em;
+  margin:0 0 .4rem;font-size:.92rem;font-weight:800;letter-spacing:.14em;
   text-transform:uppercase;color:#ffe566;
 }
 .hi-row{
@@ -119,8 +122,6 @@ body{
 }
 #status{display:none}
 body.running #status{display:block}
-#progWrap{display:none !important}
-#progTrack,#progBar,#progressPct,#progLabel{display:none !important}
 #elapsedMsg{
   margin:.55rem 0 .65rem;color:#ffe566;font-weight:800;font-size:1.55rem;
   letter-spacing:.04em;display:none;font-variant-numeric:tabular-nums;
@@ -147,8 +148,6 @@ body.done #elapsedMsg,body.fail #elapsedMsg{display:block}
 body.done #status,body.fail #status{display:none!important}
 body.done #msg,body.done #successMsg{display:block}
 body.fail #msg,body.fail #failMsg{display:block}
-body.done #progWrap,body.fail #progWrap{display:none}
-body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-linear-gradient(0deg,#ffe566,#ffd000);background:linear-gradient(90deg,#ffe566,#ffd000)}
 #loaderInfo{
   width:min(720px,100%);margin:.7rem auto 0;padding:.75rem 1.4rem .7rem;text-align:center;
   background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
@@ -156,7 +155,7 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
 }
 #loaderInfo .label + .hi-row + .label{margin-top:.55rem}
 
-/* Options rail */
+/* ===== UI: options rail ===== */
 .settings{
   position:fixed;top:0;right:0;bottom:0;width:23rem;z-index:40;
   overflow-y:auto;padding:1.35rem 1.25rem 1.8rem;text-align:left;
@@ -166,8 +165,8 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
   box-shadow:-10px 0 28px rgba(0,0,0,.28);
 }
 .settings .label{margin:0 0 .85rem;font-size:1.15rem;font-weight:800;color:#ffe566;letter-spacing:.01em}
-.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
-.settings .hint{color:#d7e2ff;opacity:.9;font-size:.84rem;font-weight:700;margin:.45rem 0 0}
+.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.92rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
+.settings .hint{color:#d7e2ff;opacity:.9;font-size:.95rem;font-weight:700;margin:.45rem 0 0}
 .settings .opt{
   display:block;width:100%;min-height:3.3rem;padding:.85rem 1rem;margin:0;
   border-radius:14px;text-align:center;font:inherit;cursor:default;
@@ -175,17 +174,17 @@ body.done #progBar{width:100%!important;background:#ffe566;background:-webkit-li
   box-shadow:0 2px 10px rgba(0,0,0,.18);color:#ffe566;
 }
 .settings .opt .t{display:block;font-size:1.05rem;font-weight:800}
-.settings .opt .d{display:block;font-size:.78rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
+.settings .opt .d{display:block;font-size:.92rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
 .settings .chip-row{margin:.35rem 0 0}
 .settings .mini{
   display:inline-block;margin:.25rem .25rem 0 0;padding:.45rem .75rem;border-radius:999px;
-  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.85rem;
+  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.95rem;
 }
 .settings .mini.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
 
 #footer{
   position:fixed;left:0;right:23rem;bottom:.7rem;margin:0;padding:0;z-index:2;
-  text-align:center;color:#d7e2ff;font-size:.85rem;font-weight:700;pointer-events:none;
+  text-align:center;color:#d7e2ff;font-size:.95rem;font-weight:700;pointer-events:none;
 }
 #footer a{pointer-events:auto;color:#ffe566;text-decoration:none}
 #footer b{font-weight:800}
@@ -206,11 +205,12 @@ body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;dis
 body.welcome #ghWelcome{display:block!important}
 body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .ver-pill,body.welcome #footer,body.welcome .wrap{display:none!important}
 
+/* ===== UI: narrow screens - options move below the main card instead of disappearing ===== */
 @media (max-width:1100px){
-  .wrap{padding-right:1.4rem}
-  .settings{display:none}
+  .wrap{padding-right:1.4rem;padding-bottom:1.4rem}
+  .settings{position:static;width:min(720px,100%);margin:1rem auto 0;border:2px solid #2a5fd4;border-radius:22px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
   .ver-pill{right:1rem}
-  #footer{right:0}
+  #footer{position:static;margin-top:1rem}
   .home-title{font-size:2.4rem}
 }
 
@@ -222,11 +222,17 @@ body.welcome #splash,body.welcome #loader,body.welcome .settings,body.welcome .v
 .hrow:last-child{border:0}
 .hrow .ok{color:#7dffb3}.hrow .fail{color:#ff8a8a}.hrow .hang{color:#ffc857}
 .hrow .hmeta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.1rem;min-width:0}
-.hrow .hdate{display:block;font-weight:600;color:#9db0d8;font-variant-numeric:tabular-nums;font-size:.82rem}
+.hrow .hdate{display:block;font-weight:600;color:#c3d2f5;font-variant-numeric:tabular-nums;font-size:.82rem}
 .hrow .hdur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
-#historyEmpty{margin:.35rem 0 0;color:#9db0d8;font-size:.9rem}
+#historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
 #historyEmpty[hidden]{display:none!important}
 .settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+#runSteps{display:none}
+body.running #runSteps,body.done #runSteps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.45rem;margin:.55rem 0 0}
+body.fail #runSteps,body.welcome #runSteps{display:none!important}
+.rstep{padding:.25rem .6rem;border-radius:999px;font-size:.82rem;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
+.rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
+.rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
 </style>
   <link rel="preload" as="image" href="welcome-goldhen.jpg">
 </head>
@@ -243,7 +249,7 @@ window.__fbShowWelcomeNow = function () {
       var img = w.getElementsByTagName('img')[0];
       if (img && !img.__fbShown) {
         img.__fbShown = 1;
-        try { img.src = 'welcome-goldhen.jpg'; } catch (e2) {}
+        if (!img.complete || !img.naturalWidth) { try { img.src = 'welcome-goldhen.jpg'; } catch (e2) {} }
       }
     }
   } catch (e) {}
@@ -261,16 +267,16 @@ window.jailbreakSuccess = function () {
   // __fbOnDone not ready yet; finishUI will show welcome
 };
 </script>
-<script>try{document.title='';}catch(e){}</script>
+<script>try{document.title='PS4 9.00-14.04 Jailbreak';}catch(e){}</script>
 <div id="ghWelcome" aria-hidden="true"><img src="welcome-goldhen.jpg" alt="Welcome to GoldHEN by SiSTRo" width="1280" height="720"></div>
 <div class="wrap">
-  <div class="ver-pill" id="appVer">9.00-14.02</div>
+  <div class="ver-pill" id="appVer">9.00-14.04</div>
 
   <div id="splash" aria-hidden="false">
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.02 Jailbreak</div>
+          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
           <div class="home-div">
             <i></i>
             <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -285,7 +291,7 @@ window.jailbreakSuccess = function () {
         <div class="startrow">
           <button id="run" type="button">Start</button>
         </div>
-        <p id="sub">Press Start when ready</p>
+        <p id="sub" aria-live="polite">Press Start when ready</p>
       </section>
 
       <section class="card home-info" id="homeInfo" aria-label="Console info">
@@ -304,7 +310,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.02 Jailbreak</div>
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
         <div class="home-div">
           <i></i>
           <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -316,16 +322,16 @@ window.jailbreakSuccess = function () {
           <i></i>
         </div>
       </div>
-      <p class="pill-run" id="status">GoldHEN will load</p>
-      <div id="progWrap" hidden aria-hidden="true">
-        <div id="progTrack"><div id="progBar"></div></div>
-        <div id="progressPct">0%</div>
-        <div id="progLabel">Ready</div>
+      <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <div id="runSteps" aria-label="Progress">
+        <span class="rstep" data-step="1">1. Preparing</span>
+        <span class="rstep" data-step="2">2. Jailbreaking</span>
+        <span class="rstep" data-step="3">3. Done</span>
       </div>
       <p id="elapsedMsg">0s</p>
-      <p id="msg">DONE</p>
-      <div id="successMsg"><span class="check"></span> Jailbroken</div>
-      <div id="failMsg">Jailbreak failed - refresh the page and try again</div>
+      <p id="msg" aria-live="polite">DONE</p>
+      <div id="successMsg" aria-live="polite"><span class="check"></span> Jailbroken</div>
+      <div id="failMsg" aria-live="polite">Jailbreak failed - refresh the page and try again</div>
     </section>
 
     <section class="card postjb-info" id="loaderInfo" aria-label="Payloads and console">
@@ -347,12 +353,12 @@ window.jailbreakSuccess = function () {
     <p class="label slim">Payload</p>
     <div class="opt" id="payloadTile">
       <span class="t">GoldHEN</span>
-      <span class="d" id="payloadVer">v2.4b18.14</span>
+      <span class="d" id="payloadVer">v2.4b19</span>
     </div>
-    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.02</p>
+    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.04</p>
     <p class="label slim">Timing</p>
     <div class="chip-row">
-      <span class="mini" id="autoStartTile" tabindex="0" role="button" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
+      <span class="mini" id="autoStartTile" tabindex="0" role="button" aria-pressed="false" style="cursor:pointer">Auto-start <span id="autoStartState">Off</span></span>
     </div>
     <p class="hint" id="autoHint">Press to turn on. Starts the jailbreak 3 seconds after the page opens.</p>
     <div class="recent-head">
@@ -372,12 +378,20 @@ window.jailbreakSuccess = function () {
 
 <script>
 (function(){
-  var PAYLOAD = 'GoldHEN v2.4b18.14';
+  var PAYLOAD = 'GoldHEN v2.4b19';
   var CHAIN = 'Afterglow';
+  function isFw1404() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.04';
+  }
+  function alreadyDone() {
+    try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
+  }
   var b = document.getElementById('run');
-  var bar = document.getElementById('progBar');
-  var label = document.getElementById('progLabel');
-  var pctEl = document.getElementById('progressPct');
   var elapsedMsgEl = document.getElementById('elapsedMsg');
   var msgEl = document.getElementById('msg');
   var successMsgEl = document.getElementById('successMsg');
@@ -387,7 +401,6 @@ window.jailbreakSuccess = function () {
   var loader = document.getElementById('loader');
   if (!b) return;
 
-  var maxPct = 0;
   var KEY = 'fb-started';
   var COUNT = 'fb-auto-n';
   var AUTOKEY = 'ps4jb-autostart';
@@ -422,8 +435,12 @@ window.jailbreakSuccess = function () {
     elapsedFrozen = false;
     elapsedFinalMs = 0;
     elapsedStart = Date.now();
-    paintElapsed(formatElapsed(0));
     if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (isFw1404()) {
+      paintElapsed('');
+      return;
+    }
+    paintElapsed(formatElapsed(0));
     elapsedTimer = setInterval(function () {
       if (!elapsedStart || elapsedFrozen) return;
       paintElapsed(formatElapsed(Date.now() - elapsedStart));
@@ -446,6 +463,21 @@ window.jailbreakSuccess = function () {
     if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
   }
 
+  function setRunStep(step) {
+    try {
+      var box = document.getElementById('runSteps');
+      if (!box) return;
+      var spans = box.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        var n = parseInt(spans[i].getAttribute('data-step'), 10);
+        if (n < step) spans[i].className = 'rstep done';
+        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
+        else spans[i].className = 'rstep';
+      }
+    } catch (e) {}
+  }
+  window.__fbSetStep = setRunStep;
+
   window.__fbStartElapsed = function () {
     try {
       elapsedFrozen = false;
@@ -453,7 +485,8 @@ window.jailbreakSuccess = function () {
       elapsedStart = 0;
       if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
       startElapsed();
-      if (statusEl) statusEl.textContent = 'Loading GoldHEN';
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      setRunStep(2);
     } catch (e) {}
   };
 
@@ -530,7 +563,7 @@ window.jailbreakSuccess = function () {
   (function bindHistoryClear() {
     var btn = document.getElementById('historyClear');
     if (!btn) return;
-    function go() { clearHistory(); }
+    function go() { if (!window.confirm || window.confirm('Clear run history?')) clearHistory(); }
     btn.onclick = go;
     btn.onkeydown = function (e) {
       var k = e.keyCode || e.which;
@@ -608,7 +641,7 @@ window.jailbreakSuccess = function () {
   var IDB_STORE = 'kv';
   function idbOpen(cb) {
     try {
-      if (!window.indexedDB) { cb(null); return; }
+      if (isFw1404() || !window.indexedDB) { cb(null); return; }
       var req = indexedDB.open(IDB_NAME, 1);
       req.onupgradeneeded = function (e) {
         var db = e.target.result;
@@ -774,6 +807,7 @@ window.jailbreakSuccess = function () {
     var kind = cachedModel();
     if (kind) model = displayModel(kind) || kind;
     else if (!model || model === '-') model = 'PlayStation 4';
+    CHAIN = isFw1404() ? 'AF_UNIX' : 'Afterglow';
     var autoOn = autoEnabled();
 
     setText('hiModel', model);
@@ -785,7 +819,7 @@ window.jailbreakSuccess = function () {
     setText('ldChain', CHAIN);
     setText('autoStartState', autoOn ? 'On' : 'Off');
     if (fw && fw !== '-') {
-      setText('appVer', '9.00-14.02');
+      setText('appVer', '9.00-14.04');
       var ht = document.querySelector('.home-title');
       if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
       var tm = document.getElementById('titleMsg');
@@ -797,6 +831,7 @@ window.jailbreakSuccess = function () {
     if (tile) {
       if (autoOn) tile.className = 'mini on';
       else tile.className = 'mini';
+      tile.setAttribute('aria-pressed', autoOn ? 'true' : 'false');
     }
   }
   detectInfo();
@@ -804,6 +839,7 @@ window.jailbreakSuccess = function () {
   renderHistory();
 
   (function detectIp() {
+    if (isFw1404()) return;
     var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
     if (!RTC) return;
     var pc;
@@ -858,17 +894,6 @@ window.jailbreakSuccess = function () {
     else setPayloadTag('FAIL', 'off');
   };
 
-  window.__fbResetProgress = function () {
-    maxPct = 0;
-    if (bar) bar.style.width = '0%';
-    if (pctEl) pctEl.textContent = '0%';
-    if (label) label.textContent = 'Ready';
-  };
-  window.__fbProgress = function (pct, text) {
-    /* Timer-only UI: ignore percent, keep status label soft. */
-    if (statusEl && text) statusEl.textContent = text;
-  };
-
   function clearAuto() {
     try { sessionStorage.removeItem(KEY); } catch (e) {}
     try { sessionStorage.removeItem(COUNT); } catch (e) {}
@@ -898,20 +923,75 @@ window.jailbreakSuccess = function () {
   window.__fbShowRetry = function () { applyRetryStyle(); };
 
   function startOnce() {
-    if (starting || b.disabled) return;
+    if (starting || b.disabled || alreadyDone()) return;
     if (document.body.className.indexOf('done') >= 0 || document.body.className.indexOf('welcome') >= 0) return;
     starting = true;
     b.disabled = true;
     document.body.className = 'running';
     showLoader();
-    maxPct = 0;
     setPayloadTag('WAIT', 'off');
     if (elapsedMsgEl) elapsedMsgEl.textContent = '';
     if (statusEl) statusEl.textContent = 'Preparing...';
+    setRunStep(1);
     /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
     detectInfo();
+    if (isFw1404()) {
+      window.selectedPayload = 'goldhen';
+      window.__fbRunning1404 = true;
+      window.__fbFail1404Once = 0;
+      try {
+        var rawQuery = location.search || location.hash.slice(1);
+        var origParams = new URLSearchParams(rawQuery);
+        origParams.delete('webhook');
+        origParams.delete('webhook_ck');
+        var origQs = origParams.toString();
+        var origUrl = location.pathname + (origQs ? ((location.search ? '?' : '#') + origQs) : '');
+        var q1404 = new URLSearchParams(rawQuery);
+        q1404.delete('webhook');
+        q1404.delete('webhook_ck');
+        q1404.set('payload', 'goldhen');
+        if (!q1404.has('h1')) q1404.set('h1', '1');
+        if (!q1404.has('repl')) q1404.set('repl', '1');
+        if (!q1404.has('verbose')) q1404.set('verbose', '0');
+        if (!q1404.has('slots')) q1404.set('slots', '5000000');
+        if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
+        var qs1404 = q1404.toString();
+        window.__gr1404Query = qs1404;
+        try {
+          history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + qs1404);
+        } catch (eR1) {
+          window.__gr1404ReplaceErr = String((eR1 && eR1.message) || eR1);
+        }
+        if (location.search.indexOf('slots=') < 0 && location.hash.indexOf('slots=') < 0) {
+          try { location.hash = qs1404; } catch (eR2) {}
+        }
+        window.__cleanBar = function () {
+          try { history.replaceState(null, '', origUrl); } catch (eR3) {}
+        };
+      } catch (eQ) {}
+      try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (eE) {}
+      var s14 = document.createElement('script');
+      s14.type = 'module';
+      s14.src = './js/jb.js';
+      s14.onerror = function () {
+        starting = false;
+        window.__fbRunning1404 = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eR) {}
+        stopElapsed();
+        document.body.className = 'fail';
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      };
+      document.body.appendChild(s14);
+      return;
+    }
     var s = document.createElement('script');
-    s.src = 'src/main.js?v=wob1';
+    s.src = 'src/main.js?v=ghb19';
     s.onload = function () {
       try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
     };
@@ -937,7 +1017,7 @@ window.jailbreakSuccess = function () {
     if (sub && !wasStarted()) sub.textContent = 'Press Start when ready';
   }
   function beginAutoCountdown() {
-    if (autoTimer || starting || wasStarted()) return;
+    if (autoTimer || starting || wasStarted() || alreadyDone()) return;
     if (document.body.className.indexOf('done') >= 0 || document.body.className.indexOf('welcome') >= 0) return;
     var left = 3;
     var sub = document.getElementById('sub');
@@ -1001,8 +1081,19 @@ window.jailbreakSuccess = function () {
   };
 
   window.__fbOnDone = function () {
+    try { setRunStep(3); } catch (eSt) {}
     if (window.__fbDoneOnce) return;
     window.__fbDoneOnce = 1;
+    if (isFw1404()) {
+      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
+      try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
+      clearAuto();
+      stopElapsed();
+      try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
+      try { if (typeof window.__fbShowWelcomeNow === 'function') window.__fbShowWelcomeNow(); } catch (eW) {}
+      return;
+    }
+    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
     clearAuto();
     freezeElapsed();
     try { recordRun('ok'); } catch (eR) {}
@@ -1014,6 +1105,18 @@ window.jailbreakSuccess = function () {
     detectInfo();
     // Show SiSTRo welcome briefly, then force a blank page (PS4 often ignores back/close).
     function leaveWelcome() {
+      if (isFw1404()) {
+        try {
+          document.body.className = 'done';
+          var w14 = document.getElementById('ghWelcome');
+          if (w14) { w14.style.display = 'none'; w14.setAttribute('aria-hidden', 'true'); }
+          var sp14 = document.getElementById('splash');
+          if (sp14) { sp14.hidden = true; }
+          var ld14 = document.getElementById('loader');
+          if (ld14) { ld14.hidden = false; }
+        } catch (e14) {}
+        return;
+      }
       try { window.close(); } catch (e0) {}
       try {
         if (typeof history !== 'undefined' && history.length > 1) history.go(-1);
@@ -1059,13 +1162,61 @@ window.jailbreakSuccess = function () {
         document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
       }
     }
+    if (window.__fbRunning1404) {
+      var cls = ' ' + String(document.body.className || '') + ' ';
+      if (cls.indexOf(' done ') >= 0 && !window.__fbDoneOnce) {
+        window.__fbRunning1404 = false;
+        try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (eD) {}
+      } else if (cls.indexOf(' fail ') >= 0 && !window.__fbFail1404Once) {
+        window.__fbFail1404Once = 1;
+        window.__fbRunning1404 = false;
+        starting = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eF) {}
+        stopElapsed();
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      }
+    }
   };
   hide();
+  var bodyObs = null;
   if (typeof MutationObserver !== 'undefined') {
-    new MutationObserver(hide).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    bodyObs = new MutationObserver(hide);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
   }
 
-  if (wasStarted() && document.body.className.indexOf('done') < 0 && document.body.className.indexOf('welcome') < 0) {
+  /* AppCache offline handler */
+  (function bindAppCache() {
+    var ac = window.applicationCache;
+    if (!ac) return;
+    function setSub(t) {
+      if (starting || alreadyDone()) return;
+      var el = document.getElementById('sub');
+      if (el) el.textContent = t;
+    }
+    ac.addEventListener('downloading', function () { setSub('Caching offline files...'); }, false);
+    ac.addEventListener('progress', function (e) {
+      if (e && e.total) setSub('Caching ' + Math.round(e.loaded / e.total * 100) + '%...');
+    }, false);
+    ac.addEventListener('cached', function () { setSub('Cached offline - Press Start when ready'); }, false);
+    ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
+    ac.addEventListener('updateready', function () {
+      try { ac.swapCache(); } catch (e) {}
+      setSub('Cache updated - Reloading...');
+      setTimeout(function () { window.location.reload(); }, 500);
+    }, false);
+  })();
+
+  if (alreadyDone()) {
+    b.disabled = true;
+    var subDone = document.getElementById('sub');
+    if (subDone) subDone.textContent = 'Already jailbroken this session.';
+  } else if (wasStarted() && document.body.className.indexOf('done') < 0 && document.body.className.indexOf('welcome') < 0) {
     applyRetryStyle();
     setTimeout(function () { startOnce(); }, 250);
   } else if (autoEnabled()) {

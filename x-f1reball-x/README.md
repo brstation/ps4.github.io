@@ -1,33 +1,35 @@
-﻿# PS4 Host 9.00 - 14.02
+# PS4 Host (9.00 - 14.04)
 
-WebKit and kernel jailbreak host for PlayStation 4 firmware **9.00 through 14.02**.
-After the stages finish it loads **GoldHEN**.
+Static WebKit jailbreak host for **PS4 9.00 - 14.04** loading **GoldHEN v2.4b19**, with offline AppCache support.
 
-## Live host
+## Live Host
 
 https://x-f1reball-x.github.io/ps4-jb/
 
-## Payload
+1. Power on the console (not Rest Mode).
+2. Open the link above in the PS4 browser.
+3. Press **Start** and wait for GoldHEN to load.
 
-- **GoldHEN** (`host/src/ps4/payload.bin`, 298776 bytes)
+After the first load, files are cached offline automatically.
 
-## How to use
+## PS4 Pro
 
-1. Fully power on the console (not Rest Mode).
-2. Open the PS4 browser to the live URL.
-3. Press **Start** and wait for the stages.
-4. On success GoldHEN loads and the welcome screen shows.
+**PS4 Pro on firmware 14.04 is currently not supported.**
+
+On PS4 Pro 14.04 the jailbreak gets through the WebKit (userland) stage, but then stops in Stage 1 (`host/js/stages/01_fire_bh.js`), which plans the DMEM memory layout for the kernel exploit. The planner needs one candidate (`q`) that has both the free prime blocks and a free gate block it requires. On the tested PS4 Pro the free DMEM blocks and the free gate region fall into different `q` ranges that never overlap, including after the extended Pro fallback and the multi-slab search, so no valid plan exists for this memory map.
+
+When that happens, Stage 1 halts safely at its DMEM checks ("NOTHING fired, no pool opened") instead of running an unverified exploit path, and GoldHEN is not loaded. A full cold boot and disconnecting USB drives did not change the memory map. The optional manual DMEM release (`pro_dmem_manual=1`) is experimental and has not been tested. PS4 Pro support on 14.04 is still under investigation.
+
+On 9.00 - 14.02, PS4 Pro uses a different exploit path: the Wobkot chain with the Afterglow kernel exploit (`host/src/`), which does not use the 14.04 DMEM planner. This path is not affected by the DMEM issue above and has been tested on PS4 Pro.
 
 ## Credits
 
-- **ufm42** - Wobkot exploit chain
+- **ufm42** - Wobkot (9.00 - 14.02)
+- **saudid0s / SaudiDos** - 14.04 exploit
+- **Mansour** - 14.04 kernel work
 - **SiSTR0 / GoldHEN team** - GoldHEN
-- **X-F1REBALL-X** - host UI
-
-## Disclaimer
-
-For consoles you own. Use at your own risk.
+- **X-F1REBALL-X** - host & UI
 
 ## License
 
-GNU Affero General Public License v3.0. See `LICENSE`.
+AGPL-3.0. See `LICENSE`. For consoles you own.
