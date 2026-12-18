@@ -1,4 +1,4 @@
-# PS4 WebKit Exploit (4.50 – 14.02)
+# PS4 WebKit Exploit (4.50 – 14.04)
 
 A collection of PlayStation 4 WebKit exploit hosts and their forks, hosted in a single repository and running in the console's browser.
 
