@@ -1740,19 +1740,38 @@ function teardown(k, kbase, ofs, devs, queues, room) {
   /* A neutralised close entry is not the whole story: exit1() also runs
      knote_fdclose() for every descriptor, and that does not go through
      fo_close. Our notes hang on clones freed long ago, so walking them at
-     exit reads dead memory. kqueue_close takes the note array length from
-     the high half of the quadword at kq+0xa0; with it at zero nothing is
-     walked at all. */
-  let notes = 0;
+     exit reads dead memory.
+
+     kqueue_close walks two note arrays, and each one is guarded by a value
+     read straight off the queue (14.02, rva 0xe79a0):
+
+       0xe7a56  mov ecx,[r15+0xa4] ; test ecx,ecx ; jle   kq_knlistsize
+       0xe7b5b  mov rcx,[r15+0xb0] ; test rcx,rcx ; je    kq_knhashmask
+
+     At zero neither loop runs. The length is the high half of the quadword
+     at kq+0xa0 whose low half is kq_state, so that quadword is rewritten
+     rather than cleared; the hash mask has a quadword to itself.
+
+     Our notes carry EVFILT_READ on a device descriptor, so f_isfd is 1 and
+     they belong in the first array -- the hash is expected to be empty and
+     is cleared anyway, because the cost of missing one is not a fault later
+     on. A note still carrying KN_INFLUX sends the closing thread into
+     _sleep at 0xe7bc0 with timo 0 and no PCATCH: not signalable, not
+     killable, and the process can then no longer be reaped when the console
+     shuts down. */
+  let notes = 0, blind = 0;
   for (let i = 0; queues && i < queues.length; i++) {
     const f = fileOf(queues[i]);
-    if (!f || !inHeap(f)) continue;
+    if (!f || !inHeap(f)) { blind++; continue; }
     const kq = k.read_v(f);                        /* f_data sits at the front */
-    if (!kq || !inHeap(kq)) continue;
-    const w = k.read_v(plus(kq, 0xa0));
-    if (!w) continue;
-    if ((w.hi >>> 0) !== 0) { if (k.write_v(plus(kq, 0xa0), v(w.low, 0))) notes++; }
-    else notes++;
+    if (!kq || !inHeap(kq)) { blind++; continue; }
+    const w = k.read_v(plus(kq, 0xa0));            /* kq_state | kq_knlistsize */
+    const h = k.read_v(plus(kq, 0xb0));            /* kq_knhashmask */
+    if (!w || !h) { blind++; continue; }
+    let done = true;
+    if ((w.hi >>> 0) !== 0 && !k.write_v(plus(kq, 0xa0), v(w.low, 0))) done = false;
+    if (!isZero(h) && !k.write_v(plus(kq, 0xb0), v(0, 0))) done = false;
+    if (done) notes++; else blind++;
   }
   say("[t] note lists emptied on " + notes + " of " + (queues ? queues.length : 0) + " queues");
 
@@ -1764,6 +1783,16 @@ function teardown(k, kbase, ofs, devs, queues, room) {
       const cur = (f && inHeap(f)) ? k.read_v(plus(f, 0x08)) : null;
       if (!(cur && same(cur, dtab))) left++;
     }
+  }
+  /* The queue result used to be printed and then dropped: a queue that could
+     not be read or written was skipped silently, and the verdict was decided
+     by the device handles alone. That is the wrong way round -- a handle left
+     on the original faults when the page goes away, a queue left walkable
+     hangs the closing thread for good. One that got away counts against the
+     verdict. */
+  if (blind) {
+    say("[t] " + blind + " queues are not neutralised -- the page must not go away");
+    return false;
   }
   if (left === 0 && moved > 0) { say("[t] all " + devs.length + " handles are on the copy"); return true; }
   say("[t] " + left + " handles are still on the original -- the page must not go away");
