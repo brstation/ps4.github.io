@@ -9,7 +9,7 @@
 <script>
 if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </script>
-<h1 id=msgs class="page-title">PS4 5.05 FW Host v2.5 by GamerHack</h1>
+<h1 id=msgs>PS4 5.05 FW Host v2.5 by GamerHack</h1>
 <hr>
 <br>
 <div id=progress>
@@ -17,7 +17,7 @@ if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 </div>
 <div id=menu style="display: none">
 <h1 style="font-size: 18px;color: yellow;">Main Payloads</h1>
-<button class="btn" onmouseover="msgs.innerHTML='GoldHEN v2.4b18.14 for 5.05 FW'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_goldhenbeta()"> GoldHEN v2.4b18.14 </button>
+<button class="btn" onmouseover="msgs.innerHTML='GoldHEN v2.4b19 for 5.05 FW'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_goldhenbeta()"> GoldHEN v2.4b19 </button>
 <button class="btn" onmouseover="msgs.innerHTML='GoldHEN v2.3 for 5.05 FW'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_goldhen23()"> GoldHEN v2.3 </button>
 <button class="btn" onmouseover="msgs.innerHTML='Send a Payload using port 9020'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_binloader()"> Bin Loader </button>
 <br>
@@ -41,7 +41,7 @@ if (window.applicationCache.status=='0'){window.location.replace("cache.html");}
 <button class="btn" onmouseover="msgs.innerHTML='Games Mods'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="mods_group()"> Games-Mods </button>
 <button class="btn" onmouseover="msgs.innerHTML='Parental Controls Passcode Notification - if shows 0000 that means passcode is not set'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_parental()"> Parental Controls </button>
 <br>
-<button class="btn btn-alt" onmouseover="msgs.innerHTML='Orbis Toolbox for 5.05 FW'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_toolbox()" style="margin-left: 68px;"> Orbis-Toolbox </button>
+<button class="btn btn-toolbox" onmouseover="msgs.innerHTML='Orbis Toolbox for 5.05 FW'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_toolbox()" style="margin-left: 68px;"> Orbis-Toolbox </button>
 <button class="btn" onmouseover="msgs.innerHTML='Modify PS4 FAN Speed'" onmouseout="msgs.innerHTML='PS4 5.05 FW Host v2.5 by GamerHack'" onclick="load_fanthreshold()" style="margin-bottom: 70px"> Fan Threshold </button><select id="tempC"></select>°C
 </div>
 <div id=mods>
@@ -124,9 +124,9 @@ for(var i=50; i<=75; i=i+5){
 tempC.value=60;
 
 function load_goldhenbeta(){
-msgs.innerHTML = "Loading GoldHEN v2.4b18.14... Please Wait";
-LoadedMSG = "GoldHEN v2.4b18.14 Loaded ✔";
-PLfile = "goldhen_2.4b18.14.bin";
+msgs.innerHTML = "Loading GoldHEN v2.4b19... Please Wait";
+LoadedMSG = "GoldHEN v2.4b19 Loaded ✔";
+PLfile = "goldhen_2.4b19.bin";
 load_payload();
 }
 

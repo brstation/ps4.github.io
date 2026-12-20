@@ -1,10 +1,10 @@
 CACHE MANIFEST 
 
 CACHE: 
+../img.jpg
 ../style.css
-../waves.svg
 frontend.js
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.bin
 index.html
 jb2.js
 OystersMenu-v1.3.8-v1.00.bin

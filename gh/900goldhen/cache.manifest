@@ -1,9 +1,9 @@
 CACHE MANIFEST 
 
 CACHE: 
+../img.jpg
 ../style.css
-../waves.svg
-goldhen_2.4b18.14.bin
+goldhen_2.4b19.bin
 index.html
 int64.js
 kexploit.js
