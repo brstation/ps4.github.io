@@ -1,0 +1,8 @@
+# Store every file byte-for-byte as it is on disk. README-1404.md pins the
+# files the console runs by sha256, and serve_1404.py sends them verbatim, so
+# git must never convert line endings. This overrides core.autocrlf on any
+# machine, so a checkout hashes the same on Windows, Linux and macOS.
+* -text
+
+# Blobs are opaque: no diff, no merge, no conversion.
+*.bin binary
