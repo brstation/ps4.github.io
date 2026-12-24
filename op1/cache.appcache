@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# 9.00-9.60 psfree + i18n (rev 10: 404 page)
+# 9.00-9.60 psfree + i18n (rev 18: one universal HEN + hidden fork redirect, much lighter cache)
 
 ./
 index.html
@@ -12,7 +12,9 @@ load.html?payload=goldhen&log=1
 rpc_worker.js
 js/jb.js
 js/i18n.js
+fonts/f1405.ttf
 js/chain_psfree.js
+js/chain_1405.js
 js/psfree/bundle.js
 js/afterglow.js
 js/chain_afunix.js
@@ -25,13 +27,9 @@ js/mem.js
 js/int64.js
 js/ps4_offsets.js
 js/rpc_worker.js
+js/rpc_worker_1405.js
 bin/hen.bin
-bin/hen_1404.bin
 bin/goldhen.bin
-bin/goldhen_1402.bin
-bin/goldhen_1404.bin
-bin/goldhen_9xx.bin
-bin/hen_legacy.bin
 bin/patches/1001.bin
 bin/patches/1100.bin
 bin/patches/1150.bin

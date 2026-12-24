@@ -34,13 +34,24 @@ export const REQUIRED_KEYS = [
    ps4-hen resolves its offsets the same way. That is why these are plain
    names and not one file per version -- there used to be four of these plus
    a duplicate GoldHEN, and the extra ~0.85 MB bought nothing.
+   Since cache rev 17 there is also only ONE GoldHEN binary:
+   bin/goldhen.bin is v2.4b19.2 (the 14.05 build -- proven working on a
+   14.05 console) and is backward compatible with older firmware, so the
+   per-firmware GoldHEN files (goldhen_9xx.bin, goldhen_1402/1404/1405.bin)
+   are deleted; the *_BIN names stay so jb.js does not change.
+   Cache rev 18 finishes the job for HEN the same way: bin/hen.bin is
+   ps4-hen pre-release-main-190 (the "Add 14.05 support" build, uploaded
+   by the site owner) and is the single HEN for every firmware -- ps4-hen
+   detects the firmware at runtime and carries kernel tables for 4.74
+   through 14.05, so hen_legacy.bin, hen_1404.bin and hen_1405.bin are
+   deleted too.
 
    js/jb.js and js/afterglow.js both take their paths from here. */
 export const GOLDHEN_BIN = "bin/goldhen.bin";
-export const GOLDHEN_1402_BIN = "bin/goldhen_1402.bin";
-export const GOLDHEN_1404_BIN = "bin/goldhen_1404.bin";
+export const GOLDHEN_1402_BIN = "bin/goldhen.bin";
+export const GOLDHEN_1404_BIN = "bin/goldhen.bin";
 export const HEN_BIN = "bin/hen.bin";
-export const HEN_1404_BIN = "bin/hen_1404.bin";
+export const HEN_1404_BIN = "bin/hen.bin";
 
 export const OPTIONAL_KEYS = [
   "k_stubs",
@@ -397,7 +408,7 @@ PS4["13.50"] = {
   fw_status:
     "state=663-JB-PROVEN-on-hw webkit=13.00-module libkernel=13.50-stubs " +
     "kernel_rvas=MEASURED-from-kernel_1350.elf (kderive 16/16, adversarial 16/16 GO) " +
-    "kpatch=1350.bin-BUILT-10/10-neg-controls-pass-UNTESTED-on-hw payload=hen.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1350.bin-BUILT-10/10-neg-controls-pass-UNTESTED-on-hw payload=hen.bin-PS4HEN-r190(works<=14.05) bug=663",
   wk_expm1_builtin: 0x2586880,
   wk_JSFunction_m_function: 0x28,
   wk_POP_RDI_RET: 0x5c480,
@@ -479,7 +490,7 @@ PS4["13.52"] = Object.assign({}, PS4["13.50"], {
     "state=663-LIVE-on-hardware shares=13.50 (webkit+libkernel) " +
     "kernel_rvas=MEASURED-from-kernel_1352.elf (kdump5 tier1 36MB pass=39/0, " +
     "kderive 16/16 recipes) kpatch=1352.bin-24-sites-verified-OFFLINE-ONLY " +
-    "payload=hen.bin-PS4HEN-native-1352 (patched-GoldHEN KP'd 2/2) " +
+    "payload=hen.bin-PS4HEN-r190-native-1352 (patched-GoldHEN KP'd 2/2) " +
     "bug=663",
 });
 
@@ -572,15 +583,15 @@ PS4["14.00"] = Object.assign({}, PS4["13.52"], {
 /* 14.02 inherits the userland offsets from 14.00 (byte-identical WebKit to
    13.52/14.00; every gadget is byte-checked before use). Its kernel offsets,
    bootstrap and 15 patch sites live in js/afterglow.js, ported from
-   https://github.com/mansoor0x/sps. HEN uses bin/hen_1404.bin, which
-   covers 4.74-14.04 including all 14.02 (0x57a) dispatchers. */
+   https://github.com/mansoor0x/sps. HEN is bin/hen.bin (ps4-hen r190),
+   which covers 4.74-14.05 including the 14.02 (0x57a) dispatchers. */
 PS4["14.02"] = Object.assign({}, PS4["14.00"], {
   alias_of: "13.52-webkit",
   own_kernel_stage: true,
   fw_status:
     "state=14.02 webkit=inherited-from-14.00 (checked at runtime) " +
     "kernel=afterglow-apm-UAF (js/afterglow.js: 14.02 tables from mansoor0x/sps) " +
-    "kpatch=1402.bin payload=goldhen_1402.bin|hen_1404.bin bug=apm",
+    "kpatch=1402.bin payload=goldhen.bin|hen.bin bug=apm",
   kpatch: "1402.bin",
   payload: undefined,
 });
@@ -597,7 +608,7 @@ PS4["14.04"] = {
     "state=14.04-hen (saudid0s/1404hen) shares=14.00-userland " +
     "webkit=byte-identical-to-13.50/14.00/14.02 " +
     "kernel=afunix+01_fire_bh (js/chain_afunix.js + js/stages/) " +
-    "payload=goldhen_1404.bin|hen_1404.bin",
+    "payload=goldhen.bin|hen.bin",
   wk_expm1_builtin: 0x2586880,
   wk_JSFunction_m_function: 0x28,
   wk_POP_RDI_RET: 0x5c480,
@@ -666,7 +677,7 @@ PS4["13.02"] = Object.assign({}, PS4["13.00"], {
   fw_status:
     "state=663-JB+KPATCH-PROVEN-on-hw-pass=51 shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=MEASURED-from-kernel_1302.elf (16/16 GO) same-kernel-as=13.04 " +
-    "kpatch=1302.bin-HW-PROVEN-KEXEC-rc0 payload=hen.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1302.bin-HW-PROVEN-KEXEC-rc0 payload=hen.bin-PS4HEN-r190(works<=14.05) bug=663",
 });
 
 PS4["13.04"] = Object.assign({}, PS4["13.00"], {
@@ -692,7 +703,7 @@ PS4["13.04"] = Object.assign({}, PS4["13.00"], {
   fw_status:
     "state=663-JB+KPATCH-via-13.02(pass=51) shares=13.00 (webkit+libkernel, PRIMITIVE-OK) " +
     "kernel_rvas=SAME-KERNEL-AS-13.02 (measured from kernel_1302.elf, 16/16 GO) " +
-    "kpatch=1302.bin-shared-HW-PROVEN payload=hen.bin-PS4HEN(works<=13.52) bug=663",
+    "kpatch=1302.bin-shared-HW-PROVEN payload=hen.bin-PS4HEN-r190(works<=14.05) bug=663",
 });
 
 PS4["12.02"] = Object.assign({}, PS4["12.00"], {

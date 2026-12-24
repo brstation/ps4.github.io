@@ -187,7 +187,27 @@ let allDone = false,
       const psfreeNum = key ? parseInt(key.replace(".", ""), 10) : 0;
       if (PSFREE_FW[psfreeNum]) {
         mark("PSFREE", "fw=" + key + " -> js/chain_psfree.js (psfree+lapse)");
+        handedOff = true;
         await import("./chain_psfree.js");
+        return;
+      }
+      /* 14.05: scamsploited's self-contained chain (js/chain_1405.js).
+         Like psfree above, it carries its own userland/kernel stage and
+         payload, so it runs instead of this file's chain. GoldHEN only.
+         Loaded as a CLASSIC script, not import(): import() parses the file
+         as a strict ES module, but this chain was written as a sloppy-mode
+         classic script (its own page loaded it that way) -- block-level
+         function declarations and loose assignments depend on that. */
+      if (psfreeNum === 1405) {
+        mark("CHAIN-1405", "fw=" + key + " -> js/chain_1405.js (scamsploited)");
+        handedOff = true;
+        await new Promise(function (res) {
+          var sc = document.createElement("script");
+          sc.src = "js/chain_1405.js";
+          sc.onload = res;
+          sc.onerror = res;
+          (document.body || document.documentElement).appendChild(sc);
+        });
         return;
       }
       state("no offsets for this firmware", "bad");
@@ -3684,9 +3704,9 @@ let allDone = false,
         const body = (window.__grJbLines || lines).join("\n");
         const tail = (window.__grJbLines || lines).slice(-10).join("\n").replace(/```/g, "'''");
         window.__grSendWebhook(
-          "PS4 14.04 | FAIL | exited before afunix handoff\n```\n" + tail + "\n```",
+          "PS4 " + (fwKey || "?") + " | FAIL | exited before chain handoff\n```\n" + tail + "\n```",
           "UA: " + navigator.userAgent + "\n\n" + body,
-          "ps4-1404-jb-fail.txt",
+          "ps4-" + String(fwKey || "unknown").replace(".", "") + "-jb-fail.txt",
           false,
         );
       } catch (eWh) {}

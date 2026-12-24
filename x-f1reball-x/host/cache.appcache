@@ -1,8 +1,8 @@
 CACHE MANIFEST
-# ps4-jb 9.00-14.04 (rev 26)
+# ps4-jb 9.00-14.04 (rev 28)
 
 ./
-src/main.js?v=ghb19
+src/main.js?v=ghb19_3
 index.html
 js/chain_afunix.js
 js/core.js
