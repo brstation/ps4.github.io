@@ -51,6 +51,11 @@ if (!isPS4) {
             var script = document.createElement('script');
             script.src = "wobkot/main.js";
             script.onerror = onScriptError;
+            script.onload = function () {
+                setTimeout(function () {
+                    main();
+                }, 100);
+            };
             document.head.appendChild(script);
         }
     }
