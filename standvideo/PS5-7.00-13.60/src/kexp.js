@@ -155,16 +155,11 @@ async function sendElf(name, payload, p, chain) {
 
 export async function loadOptionalPayloads(p, chain, log) {
   log("preparing optional payloads");
-  const kstuff = await mapElf("kstuff1.13-fpkg-dr-test7-restmode.elf", p, chain);
-  const pldmgr = await mapElf("pldmgr_v0.6.3.elf", p, chain);
 
-  await sendElf("kstuff1.13-fpkg-dr-test7-restmode.elf", kstuff, p, chain);
-  log("kstuff1.13-fpkg-dr-test7-restmode.elf sent");
+  const pldmgr = await mapElf("pldmgr_v0.6.6.elf", p, chain);
 
-  await new Promise((resolve) => setTimeout(resolve, 3000));
-
-  await sendElf("pldmgr_v0.6.3.elf", pldmgr, p, chain);
-  log("pldmgr_v0.6.3.elf sent");
+  await sendElf("pldmgr_v0.6.6.elf", pldmgr, p, chain);
+  log("pldmgr_v0.6.6.elf sent");
 }
 
 function patchShellcode(blob, symbols) {

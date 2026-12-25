@@ -1,6 +1,6 @@
 CACHE MANIFEST
 # v2.4
-# Generated on 2026-12-22
+# Generated on 2026-12-25
 
 CACHE:
 ../../../
@@ -35,6 +35,7 @@ CACHE:
 ../../../includes/js/languages/idn.js
 ../../../includes/js/languages/ja.js
 ../../../includes/js/languages/pl.js
+../../../includes/js/languages/sk.js
 ../../../includes/js/deliverPayload.js
 ../../../includes/payloads/Bins/WebRTE.bin
 ../../../includes/payloads/Bins/np-fake-signin-ps4.elf
@@ -49,7 +50,6 @@ CACHE:
 ../../../includes/payloads/Bins/ps4-restore.bin
 ../../../includes/payloads/Bins/db-rebuilder-v0.2.bin
 ../../../includes/payloads/Bins/ps4-websrv.bin
-../../../includes/payloads/Bins/ps4debug-ng_v1.3.4.bin
 ../../../includes/payloads/Bins/elfldr.bin
 ../../../includes/payloads/Bins/elfldr.elf
 ../../../includes/payloads/Bins/ps4-kernel-dumper.bin

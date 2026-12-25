@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>PS4 9.00-14.04 Jailbreak</title>
+<title>PS4 9.00-14.05 Jailbreak</title>
 <style>
 /* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
 *{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
@@ -269,15 +269,15 @@ window.jailbreakSuccess = function () {
   try { document.body.className = 'done'; } catch (e2) {}
 };
 </script>
-<script>try{document.title='PS4 9.00-14.04 Jailbreak';}catch(e){}</script>
+<script>try{document.title='PS4 9.00-14.05 Jailbreak';}catch(e){}</script>
 <div class="wrap">
-  <div class="ver-pill" id="appVer">9.00-14.04</div>
+  <div class="ver-pill" id="appVer">9.00-14.05</div>
 
   <div id="splash" aria-hidden="false">
     <main class="main">
       <section class="hero card home-panel" id="homeCard">
         <div class="home-deco" aria-hidden="true">
-          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
+          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
           <div class="home-div">
             <i></i>
             <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -309,7 +309,7 @@ window.jailbreakSuccess = function () {
   <main id="loader" hidden>
     <section class="hero card center postjb-card home-panel">
       <div class="home-deco" aria-hidden="true">
-        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.04 Jailbreak</div>
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
         <div class="home-div">
           <i></i>
           <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -352,9 +352,9 @@ window.jailbreakSuccess = function () {
     <p class="label slim">Payload</p>
     <div class="opt" id="payloadTile">
       <span class="t">GoldHEN</span>
-      <span class="d" id="payloadVer">v2.4b19.3</span>
+      <span class="d" id="payloadVer">v2.4b19</span>
     </div>
-    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.04</p>
+    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.05</p>
     <div class="recent-head">
       <p class="label slim">Recent</p>
       <span class="mini" id="historyClear" tabindex="0" role="button">Clear Log</span>
@@ -372,7 +372,7 @@ window.jailbreakSuccess = function () {
 
 <script>
 (function(){
-  var PAYLOAD = 'GoldHEN v2.4b19.3';
+  var PAYLOAD = 'GoldHEN v2.4b19';
   var CHAIN = 'Afterglow';
   function isFw1404() {
     var ua = navigator.userAgent || '';
@@ -381,6 +381,14 @@ window.jailbreakSuccess = function () {
     var minor = parseInt(m[2], 16).toString(16);
     if (minor.length < 2) minor = '0' + minor;
     return (m[1] + '.' + minor) === '14.04';
+  }
+  function isFw1405() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.05';
   }
   function alreadyDone() {
     try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
@@ -430,6 +438,13 @@ window.jailbreakSuccess = function () {
     elapsedFinalMs = 0;
     elapsedStart = Date.now();
     if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (isFw1405()) {
+      clearAuto();
+      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
+      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
+      location.replace('1405/index.html');
+      return;
+    }
     if (isFw1404()) {
       paintElapsed('');
       return;
@@ -801,7 +816,7 @@ window.jailbreakSuccess = function () {
     var kind = cachedModel();
     if (kind) model = displayModel(kind) || kind;
     else if (!model || model === '-') model = 'PlayStation 4';
-    CHAIN = isFw1404() ? 'AF_UNIX' : 'Afterglow';
+    CHAIN = isFw1405() ? 'FontFace' : (isFw1404() ? 'AF_UNIX' : 'Afterglow');
     setText('hiModel', model);
     setText('hiFw', fw);
     setText('hiChain', CHAIN);
@@ -809,7 +824,7 @@ window.jailbreakSuccess = function () {
     setText('ldFw', fw);
     setText('ldChain', CHAIN);
     if (fw && fw !== '-') {
-      setText('appVer', '9.00-14.04');
+      setText('appVer', '9.00-14.05');
       var ht = document.querySelector('.home-title');
       if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
       var tm = document.getElementById('titleMsg');
@@ -823,7 +838,7 @@ window.jailbreakSuccess = function () {
   renderHistory();
 
   (function detectIp() {
-    if (isFw1404()) return;
+    if (isFw1404() || isFw1405()) return;
     var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
     if (!RTC) return;
     var pc;
@@ -975,7 +990,7 @@ window.jailbreakSuccess = function () {
       return;
     }
     var s = document.createElement('script');
-    s.src = 'src/main.js?v=ghb19_3';
+    s.src = 'src/main.js?v=ghb19';
     s.onload = function () {
       try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
     };

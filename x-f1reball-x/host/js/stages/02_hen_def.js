@@ -45,11 +45,11 @@
     },
     goldhen: {
       url: "src/ps4/payload.bin",
-      bytes: 326808,
+      bytes: 324984,
       entry: 0x16ab,
       chunks: 5,
-      sum: 0x2659988,
-      sha: "5c7b538a208b511785b803f37e285a403fbc2995f71a67ea7cea9b0c95f417cd",
+      sum: 0x26387a2,
+      sha: "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870",
     },
   };
 
@@ -105,8 +105,8 @@
         sum:         (sum === prof.sum),
         kexecCall:   at(b, 0x16cd, [0xbf,0x0b,0x00,0x00,0x00,0x31,0xc0,0xe8,0xca,0x01,0x00,0x00]),
         syscallStub: at(b, 0x18a3, [0x48,0x31,0xc0,0x49,0x89,0xca,0x0f,0x05,0xc3]),
-        goldTag:     (findB(b, A("[GoldHEN]")) === 0x4f983),
-        alreadyTag:  (findB(b, A("GoldHEN is already loaded!")) === 0x4fa93),
+        goldTag:     (findB(b, A("[GoldHEN]")) === 0x4f263),
+        alreadyTag:  (findB(b, A("GoldHEN is already loaded!")) === 0x4f373),
         noHen:       (findB(b, A("[HEN]")) < 0)
       };
     } else {
