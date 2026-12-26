@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="MANSOOR0X"><title>MANSOOR0X · PS4 Offline Cache</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0,#17345a,#0b1422 48%,#070a10);color:#f5f7fb;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(560px,100%);padding:clamp(24px,6vw,42px);border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(17,23,34,.82);box-shadow:0 24px 80px #0006;text-align:center}
+.mark{width:44px;height:44px;margin:0 auto 23px;border:1.5px solid #eaf4ff;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:20px}
+.kicker{font-size:10px;letter-spacing:3px;color:#72baff;font-weight:700}h1{font-size:26px;letter-spacing:-.8px;margin:12px 0}p{color:#9eabba;line-height:1.7}
+#message{margin:28px 0 12px;min-height:1.5em;color:#e6edf7}#track{height:5px;background:#273346;border-radius:8px;overflow:hidden}#bar{height:100%;width:0;background:linear-gradient(90deg,#0878ed,#80c8ff);transition:width .18s}
+#percent{margin-top:10px;color:#72baff;font-size:11px;letter-spacing:1px}
+a{display:inline-block;margin-top:26px;color:#fff;text-decoration:none;background:#147fe9;border-radius:8px;padding:12px 18px;font-size:12px;font-weight:700;letter-spacing:1px}
+footer{margin-top:27px;color:#65748a;font-size:10px;letter-spacing:1px}
+</style></head><body><main><div class="mark">P</div><div class="kicker">MANSOOR0X · PLAYSTATION 4</div><h1>Offline Cache Setup</h1><p>Keep this page open while the launcher files are saved for offline use.</p>
+<div id="message">Checking offline cache…</div><div id="track"><div id="bar"></div></div><div id="percent">PLEASE WAIT</div>
+<a href="index.html">OPEN LAUNCHER&nbsp; ›</a><footer>© 2026 MANSOOR0X · ALL RIGHTS RESERVED</footer></main>
+<script>(function(){var msg=document.getElementById("message"),pct=document.getElementById("percent"),bar=document.getElementById("bar"),app=window.applicationCache;function set(t,n){msg.textContent=t;if(typeof n==="number"){n=Math.max(0,Math.min(100,n));bar.style.width=n+"%";pct.textContent=n+"%"}else pct.textContent="";}if(!app){set("Offline cache is not supported by this browser.");return;}app.addEventListener("checking",function(){set("Checking cache…")});app.addEventListener("downloading",function(){set("Installing offline cache…",0)});app.addEventListener("progress",function(e){set("Downloading offline files…",e.lengthComputable&&e.total?Math.round(e.loaded/e.total*100):0)});app.addEventListener("cached",function(){set("Offline cache installed successfully.",100)});app.addEventListener("noupdate",function(){set("Offline cache is already up to date.",100)});app.addEventListener("updateready",function(){try{app.swapCache()}catch(e){}set("Offline cache updated.",100)});app.addEventListener("error",function(){set("Cache update failed. Check connection and reload.")});})();</script>
+</body></html>
