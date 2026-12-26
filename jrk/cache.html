@@ -14,13 +14,13 @@
 <body class="bg-gray-900 text-white">
     <main class="mainContainer">
         <section class="cache-screen">
-            <div class="cache-title">INSTALANDO GOLDHEN</div>
+            <div class="cache-title">Caching WebKitty</div>
             <div class="progress-bar-wrap">
                 <div class="progress-bar-fill" id="progressFill"></div>
             </div>
-            <div class="cache-subtitle" id="cacheStatus">Preparando...</div>
+            <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
         </section>
-        <div class="absolute bottom-10 text-center w-full">Sistema de Cache Baseado em firmware</div>
+        <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
         <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
     </main>
 
@@ -45,38 +45,38 @@
             if (!data || !data.type) return;
 
             if (data.type === 'CACHE_CHECKING') {
-                statusEl.textContent = 'Procurando por atualizações...';
+                statusEl.textContent = 'Checking for updates...';
 
             } else if (data.type === 'CACHE_DOWNLOADING') {
-                statusEl.textContent = 'Cacheando novos arquivos...';
+                statusEl.textContent = 'Caching new files...';
 
             } else if (data.type === 'CACHE_PROGRESS') {
                 if (data.percent >= 0) {
                     fillEl.style.width = data.percent + '%';
-                    statusEl.textContent = 'Cacheando atualização... ' + data.percent + '%';
+                    statusEl.textContent = 'Caching the update... ' + data.percent + '%';
                 } else if (data.loaded && data.total) {
-                    statusEl.textContent = 'Cacheando atualização... (' + data.loaded + ' of ' + data.total + ')';
+                    statusEl.textContent = 'Caching the update... (' + data.loaded + ' of ' + data.total + ')';
                 } else {
-                    statusEl.textContent = 'Cacheando atualização...';
+                    statusEl.textContent = 'Caching the updates...';
                 }
 
             } else if (data.type === 'CACHE_COMPLETE') {
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Cache completa! Redirecionando...';
+                statusEl.textContent = 'Cache complete! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);
                 }, 1000);
 
             } else if (data.type === 'CACHE_UPDATED') {
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Atualiado para a última versão! Redirecionando...';
+                statusEl.textContent = 'Updated to latest version! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);
                 }, 1000);
 
             } else if (data.type === 'CACHE_UP_TO_DATE') {
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Já está atualizado! Redirecionando...';
+                statusEl.textContent = 'Already up to date! Redirecting...';
                 setTimeout(function () {
                     window.location.replace(mainPage);
                 }, 800);
@@ -91,7 +91,7 @@
         }, false);
 
         // Load the firmware-based cache page into the hidden iframe
-        statusEl.textContent = 'Iniciando cache para o firmware ' + (fwVersion || 'unknown') + '...';
+        statusEl.textContent = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '...';
         frame.src = targetPage;
     </script>
 </body>
