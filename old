@@ -665,58 +665,6 @@ h1 {
 
     </a>
 
-    <!-- exlpofix -->
-
-    <a class="card" href="http://ps4.dpdns.org/exlpofix/index.html">
-
-        <img
-            src="./img/xibryanzk.webp"
-            alt="exlpofix">
-
-        <h2>
-            Fork xiBryanZK (exlpofix)
-        </h2>
-
-        <span
-            class="version"
-            data-i18n="firmwareexlpofix">
-            Firmware: 14.05
-        </span>
-
-        <span
-            class="select"
-            data-i18n="exploit">
-            EXPLOIT
-        </span>
-
-    </a>
-
-    <!-- exl -->
-
-    <a class="card" href="http://ps4.dpdns.org/exl/index.html">
-
-        <img
-            src="./img/mansoor0x.webp"
-            alt="exlpo">
-
-        <h2>
-            Fork exl (mansoor0x)
-        </h2>
-
-        <span
-            class="version"
-            data-i18n="firmwareexl">
-            Firmware: 14.05
-        </span>
-
-        <span
-            class="select"
-            data-i18n="offline">
-            OFFLINE MODE (CACHED)
-        </span>
-
-    </a>
-
     <!-- exlpo -->
 
     <a class="card" href="http://ps4.dpdns.org/exlpo/index.html">
@@ -740,8 +688,6 @@ h1 {
             data-i18n="exploit">
             EXPLOIT
         </span>
-
-    </a>
     
     <!-- Sploit-arch -->
 
@@ -810,7 +756,7 @@ h1 {
         <span
             class="version"
             data-i18n="firmwarekar0218">
-            Firmware: 5.05 - 14.05
+            Firmware: 5.05 - 14.04
         </span>
 
         <span
@@ -1265,12 +1211,6 @@ var translations = {
         firmwareb33goldhen:
             "Firmware: 10.01 - 14.05",
 
-        firmwareexlpofix:
-            "Firmware: 14.05",
-
-        firmwareexl:
-            "Firmware: 14.05",
-
         firmwareexlpo:
             "Firmware: 14.05",
 
@@ -1281,7 +1221,7 @@ var translations = {
             "Firmware: 14.04",
 
         firmwarekar0218:
-            "Firmware: 5.05 - 14.05",
+            "Firmware: 5.05 - 14.04",
 
         firmwarep1:
             "Firmware: 10.01 - 14.04",
@@ -1368,12 +1308,6 @@ var translations = {
         firmwareb33goldhen:
             "Firmware: 10.01 - 14.05",
 
-        firmwareexlpofix:
-            "Firmware: 14.05",
-
-        firmwareexl:
-            "Firmware: 14.05",
-
         firmwareexlpo:
             "Firmware: 14.05",
 
@@ -1384,7 +1318,7 @@ var translations = {
             "Firmware: 14.04",
 
         firmwarekar0218:
-            "Firmware: 5.05 - 14.05",
+            "Firmware: 5.05 - 14.04",
 
         firmwarep1:
             "Firmware: 10.01 - 14.04",
@@ -1471,12 +1405,6 @@ var translations = {
         firmwareb33goldhen:
             "Firmware: 10.01 - 14.05",
 
-        firmwareexlpofix:
-            "Firmware: 14.05",
-
-        firmwareexl:
-            "Firmware: 14.05",
-
         firmwareexlpo:
             "Firmware: 14.05",
 
@@ -1487,7 +1415,7 @@ var translations = {
             "Firmware: 14.04",
 
         firmwarekar0218:
-            "Firmware: 5.05 - 14.05",
+            "Firmware: 5.05 - 14.04",
 
         firmwarep1:
             "Firmware: 10.01 - 14.04",
