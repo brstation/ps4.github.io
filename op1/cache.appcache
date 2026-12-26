@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# 9.00-9.60 psfree + i18n (rev 18: one universal HEN + hidden fork redirect, much lighter cache)
+# 9.00-9.60 psfree + i18n (rev 19: new bin/goldhen.bin + 14.05 LAN-connect fix; rev 18: one universal HEN + hidden fork redirect, much lighter cache)
 
 ./
 index.html
