@@ -1,0 +1,43 @@
+CACHE MANIFEST
+# Stand Jailbreak 14.00 - 14.42
+# Generated from the uploaded project archive
+
+CACHE:
+elfldr.elf
+img/BG.jpg
+index.html
+payloads/pldmgr_v0.6.7.elf
+src/core.js
+src/firmware/calibration/14.00.js
+src/firmware/calibration/14.10.js
+src/firmware/calibration/14.20.js
+src/firmware/calibration/14.22.js
+src/firmware/calibration/14.23.js
+src/firmware/calibration/14.40.js
+src/firmware/calibration/14.42.js
+src/firmware/impl.js
+src/firmware/offsets/14.00.js
+src/firmware/offsets/14.10.js
+src/firmware/offsets/14.20.js
+src/firmware/offsets/14.22.js
+src/firmware/offsets/14.23.js
+src/firmware/offsets/14.40.js
+src/firmware/offsets/14.42.js
+src/firmware/supported.js
+src/main.js
+src/native/arena.js
+src/native/boot.fast.js
+src/native/boot.js
+src/native/boot.original.js
+src/native/boot.fast.min.js
+src/native/call.js
+src/native/rop.js
+src/poc/payload.js
+src/userland.js
+src/webkit/arw.js
+src/webkit/fontranges-entry.js
+styles.css
+tools/host.js
+
+NETWORK:
+*

@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PS4 9.00-14.05 Jailbreak</title>
+<style>
+/* ===== UI: base & layout (options rail width: 23rem; keep .wrap padding-right, .ver-pill right and #footer right in sync) ===== */
+*{margin:0;padding:0;-webkit-box-sizing:border-box;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font:16px/1.4 "Segoe UI","SF Pro Display","Helvetica Neue",system-ui,sans-serif;
+  color:#ffe566;
+  background:#1848c8;
+  min-height:100%;
+  overflow-x:hidden;
+}
+.wrap{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  min-height:100vh;padding:1.4rem 2rem 2.8rem;padding-right:25rem;
+}
+#splash{
+  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-justify-content:center;justify-content:center;
+}
+#splash[hidden],#loader[hidden]{display:none!important}
+.main{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  padding:0 0 .5rem;
+}
+.ver-pill{
+  position:fixed;top:1rem;right:24.2rem;z-index:30;
+  padding:.38rem 1.05rem;border-radius:999px;background:#1239a8;
+  border:2px solid #ffe566;color:#ffe566;font-size:1rem;font-weight:800;
+  letter-spacing:.02em;
+}
+#homeCard{
+  width:min(860px,100%);margin:0 auto;padding:1.7rem 2.6rem 1.5rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:26px;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+}
+.home-deco{text-align:center;margin-bottom:.9rem;-webkit-box-ordinal-group:0;order:-2}
+.home-title{
+  font-size:3.9rem;font-weight:900;letter-spacing:.01em;line-height:1.05;color:#ffe566;
+}
+.home-title .wk{color:#fff;-webkit-text-fill-color:#fff}
+.home-div{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+  margin:.7rem auto 0;color:#ffe566;
+}
+.home-div i{display:block;width:150px;height:2px;background:#ffe566;border-radius:2px;margin:0 .5rem;opacity:.85}
+.home-div .home-lock{display:block;width:26px;height:26px}
+.startrow{width:100%;max-width:36rem;margin:.4rem auto .7rem;-webkit-box-ordinal-group:0;order:-1}
+#run{
+  display:block;position:relative;width:100%;border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font:inherit;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;letter-spacing:.01em;
+  cursor:pointer;
+}
+#run:disabled{opacity:.75;cursor:default}
+button:focus,.mini:focus,a:focus{outline:3px solid #fff;outline-offset:2px}
+.settings .mini{cursor:pointer}
+#run.retry{background:#ffd000}
+#sub{margin:.75rem 0 0;color:#d7e2ff;font-size:1.15rem;font-weight:700}
+#homeInfo{
+  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
+}
+#homeInfo .label,#loaderInfo .label{
+  margin:0 0 .55rem;font-size:1.02rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:#ffe566;
+}
+.hi-row{
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-wrap:wrap;flex-wrap:wrap;
+  -webkit-justify-content:center;justify-content:center;margin:-.3rem;
+}
+.hi-chip{
+  margin:.35rem;padding:.5rem 1.15rem;border:1.5px solid #2a5fd4;border-radius:999px;
+  background:#1848c8;font-size:1.18rem;white-space:nowrap;
+}
+.hi-chip .k{color:#ffe566;font-weight:800;margin-right:.45rem}
+.hi-chip b{color:#fff;font-weight:800}
+.hi-br{-webkit-flex-basis:100%;flex-basis:100%;width:100%;height:0}
+.hi-chip.ok{background:rgba(255,229,102,.16);border-color:#ffe566}
+.hi-chip.ok .k,.hi-chip.ok b{color:#ffe566}
+.hi-chip.off b{color:#b8c7ef}
+
+/* Loader */
+#loader{
+  position:relative;width:100%;min-height:0;
+  -webkit-box-flex:1;-webkit-flex:1 0 auto;flex:1 0 auto;
+  padding:.4rem 0 1rem;
+  display:-webkit-box;display:-webkit-flex;display:flex;
+  -webkit-flex-direction:column;flex-direction:column;
+  -webkit-align-items:center;align-items:center;
+  -webkit-justify-content:center;justify-content:center;
+}
+#loader .postjb-card{
+  width:min(860px,100%);margin:0 auto;padding:1.6rem 2.6rem 1.5rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:26px;
+}
+#status.pill-run,#statusMsg .pill-run{
+  display:block;width:100%;max-width:36rem;margin:.2rem auto .8rem;
+  border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font-size:2.25rem;font-weight:800;padding:1.05rem 3.4rem;
+}
+#status{display:none}
+body.running #status{display:block}
+#elapsedMsg{
+  margin:.7rem 0 .15rem;color:#ffe566;font-weight:800;font-size:1.9rem;
+  letter-spacing:.04em;display:none;font-variant-numeric:tabular-nums;
+}
+/* No live clock during jailbreak - only final time on done/fail */
+body.done #elapsedMsg,body.fail #elapsedMsg{display:block}
+#msg{display:none;margin:.1rem auto .55rem;font-size:1.9rem;font-weight:800;letter-spacing:.06em}
+#msg.ok{color:#ffe566}
+#msg.bad{color:#ff8a8a}
+#successMsg,#failMsg{display:none;margin:.1rem auto .55rem;font-size:1.15rem;font-weight:800}
+#successMsg{
+  width:100%;max-width:36rem;border:0;border-radius:999px;
+  background:#ffe566;
+  color:#1239a8;font-size:2.35rem;font-weight:800;letter-spacing:.02em;
+  padding:1rem 3.4rem;margin:.2rem auto .1rem;
+  text-align:center;
+}
+#failMsg{
+  padding:.55rem 1.2rem;border-radius:999px;
+  background:rgba(248,113,113,.18);border:1px solid rgba(248,113,113,.45);
+  color:#ffb4b4;
+}
+body.done #status,body.fail #status{display:none!important}
+body.done #msg,body.done #successMsg{display:block}
+body.fail #msg,body.fail #failMsg{display:block}
+#loaderInfo{
+  width:min(860px,100%);margin:1rem auto 0;padding:1rem 1.6rem .95rem;text-align:center;
+  background:#1239a8;border:2px solid #2a5fd4;border-radius:22px;
+}
+#loaderInfo .label + .hi-row + .label{margin-top:.55rem}
+
+/* ===== UI: options rail ===== */
+.settings{
+  position:fixed;top:0;right:0;bottom:0;width:23rem;z-index:40;
+  overflow-y:auto;padding:1.35rem 1.25rem 1.8rem;text-align:left;
+  background:#1239a8;
+  border-left:1px solid rgba(255,229,102,.28);
+}
+.settings .label{margin:0 0 .85rem;font-size:1.15rem;font-weight:800;color:#ffe566;letter-spacing:.01em}
+.settings .label.slim{margin:1.15rem 0 .45rem;font-size:.92rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ffe566}
+.settings .hint{color:#d7e2ff;opacity:.9;font-size:.95rem;font-weight:700;margin:.45rem 0 0}
+.settings .opt{
+  display:block;width:100%;min-height:3.3rem;padding:.85rem 1rem;margin:0;
+  border-radius:14px;text-align:center;font:inherit;cursor:default;
+  background:rgba(255,229,102,.12);border:1.5px solid #ffe566;
+  color:#ffe566;
+}
+.settings .opt .t{display:block;font-size:1.05rem;font-weight:800}
+.settings .opt .d{display:block;font-size:.92rem;color:#d7e2ff;margin-top:.2rem;font-weight:700}
+.settings .chip-row{margin:.35rem 0 0}
+.settings .mini{
+  display:inline-block;margin:.25rem .25rem 0 0;padding:.45rem .75rem;border-radius:999px;
+  background:#1848c8;border:1.5px solid #2a5fd4;color:#ffe566;font-weight:800;font-size:.95rem;
+}
+.settings .mini.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+
+#footer{
+  position:fixed;left:0;right:23rem;bottom:.7rem;margin:0;padding:0;z-index:2;
+  text-align:center;color:#d7e2ff;font-size:.95rem;font-weight:700;pointer-events:none;
+}
+#footer a{pointer-events:auto;color:#ffe566;text-decoration:none}
+#footer b{font-weight:800}
+
+#wrap,#out,#state,#ramBox,#spin{display:none!important}
+body.running #splash,body.done #splash,body.fail #splash{display:none!important}
+body.running #loader,body.done #loader,body.fail #loader{display:-webkit-box;display:-webkit-flex;display:flex}
+
+/* ===== UI: narrow screens - options move below the main card instead of disappearing ===== */
+@media (max-width:1100px){
+  .wrap{padding:1.1rem 1.4rem 1.4rem}
+  .settings{position:static;width:min(860px,100%);margin:1rem auto 0;border:2px solid #2a5fd4;border-radius:22px}
+  .ver-pill{right:1rem}
+  #footer{position:static;margin-top:1rem}
+  .home-title{font-size:2.6rem}
+}
+
+/* ===== UI: large TVs (1080p) - bigger cards so the title stays on one line ===== */
+@media (min-width:1500px) and (min-height:781px){
+  #homeCard,#homeInfo,#loader .postjb-card,#loaderInfo{width:min(1040px,100%)}
+  #homeCard{padding:2.1rem 3rem 1.9rem}
+  #loader .postjb-card{padding:1.9rem 3rem 1.8rem}
+  .home-title{font-size:4.5rem}
+  .home-div i{width:180px}
+  .startrow,#status.pill-run,#statusMsg .pill-run,#successMsg{max-width:42rem}
+  #run,#status.pill-run,#statusMsg .pill-run{font-size:2.5rem;padding:1.2rem 3.6rem}
+  #successMsg{font-size:2.6rem;padding:1.15rem 3.6rem}
+  #elapsedMsg,#msg{font-size:2.1rem}
+  .hi-chip{font-size:1.3rem;padding:.58rem 1.3rem}
+  .rstep{font-size:1.12rem;padding:.45rem 1.1rem}
+}
+
+/* ===== UI: short TV screens - keep everything on one screen without scrolling ===== */
+@media (min-width:1101px) and (max-height:780px){
+  .wrap{padding-top:1rem;padding-bottom:2.4rem}
+  #homeCard{padding:1.35rem 2.4rem 1.2rem}
+  #loader .postjb-card{padding:1.15rem 2.4rem 1.1rem}
+  .home-deco{margin-bottom:.65rem}
+  .home-title{font-size:3.5rem}
+  .home-div{margin-top:.5rem}
+  .startrow{margin:.25rem auto .5rem}
+  #run{font-size:2.05rem;padding:.85rem 3.4rem}
+  #sub{margin-top:.55rem}
+  #homeInfo,#loaderInfo{margin-top:.8rem;padding:.8rem 1.6rem .75rem}
+  #status.pill-run,#statusMsg .pill-run{font-size:2.05rem;padding:.8rem 3.4rem;margin:.1rem auto .6rem}
+  #successMsg{font-size:2.1rem;padding:.75rem 3.4rem}
+  #elapsedMsg{font-size:1.7rem;margin:.5rem 0 .1rem}
+  #msg{font-size:1.7rem;margin:.05rem auto .4rem}
+  .rstep{padding:.3rem .85rem;font-size:.98rem}
+}
+
+
+.recent-head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;gap:.5rem;margin:1.15rem 0 .45rem}
+.recent-head .label.slim{margin:0}
+.recent-head .mini{cursor:pointer;-webkit-user-select:none;user-select:none}
+.history{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:0;margin:.35rem 0 0}
+.hrow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:.42rem 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem}
+.hrow:last-child{border:0}
+.hrow .ok{color:#7dffb3}.hrow .fail{color:#ff8a8a}.hrow .hang{color:#ffc857}
+.hrow .hmeta{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;gap:.1rem;min-width:0}
+.hrow .hdate{display:block;font-weight:600;color:#c3d2f5;font-variant-numeric:tabular-nums;font-size:.82rem}
+.hrow .hdur{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:800}
+#historyEmpty{margin:.35rem 0 0;color:#c3d2f5;font-size:.9rem}
+#historyEmpty[hidden]{display:none!important}
+.settings .mini.model-pick.on{background:#ffe566;color:#1239a8;border-color:#ffe566}
+#runSteps{display:none}
+body.running #runSteps,body.done #runSteps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:.6rem;margin:.3rem 0 0}
+body.fail #runSteps{display:none!important}
+.rstep{padding:.38rem .95rem;border-radius:999px;font-size:1.02rem;font-weight:700;border:1px solid rgba(255,255,255,.22);color:#c3d2f5;background:rgba(18,57,168,.35)}
+.rstep.active{border-color:#ffe566;color:#ffe566;background:#1239a8;font-weight:700}
+.rstep.done{border-color:#5fe39a;color:#5fe39a;background:rgba(20,90,55,.45)}
+</style>
+</head>
+<body>
+<script>window.__wobAutoStart=false;</script>
+<script>
+window.__fbShowWelcomeNow = function () {
+  // Welcome splash removed; keep the hook safe for any caller.
+  try {
+    if (typeof window.__fbOnDone === 'function') window.__fbOnDone();
+    else document.body.className = 'done';
+  } catch (e) {}
+};
+window.jailbreakSuccess = function () {
+  try { sessionStorage.setItem('fb_jb_done', '1'); } catch (e) {}
+  try {
+    if (typeof window.__fbOnDone === 'function') {
+      window.__fbOnDone();
+      return;
+    }
+  } catch (e) {}
+  try { document.body.className = 'done'; } catch (e2) {}
+};
+</script>
+<script>try{document.title='PS4 9.00-14.05 Jailbreak';}catch(e){}</script>
+<div class="wrap">
+  <div class="ver-pill" id="appVer">9.00-14.05</div>
+
+  <div id="splash" aria-hidden="false">
+    <main class="main">
+      <section class="hero card home-panel" id="homeCard">
+        <div class="home-deco" aria-hidden="true">
+          <div class="home-title"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
+          <div class="home-div">
+            <i></i>
+            <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
+              <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
+            </svg>
+            <i></i>
+          </div>
+        </div>
+        <div class="startrow">
+          <button id="run" type="button">Start</button>
+        </div>
+        <p id="sub" aria-live="polite">Press Start when ready</p>
+      </section>
+
+      <section class="card home-info" id="homeInfo" aria-label="Console info">
+        <p class="label">Console</p>
+        <div class="hi-row">
+          <div class="hi-chip"><span class="k">Model</span><b id="hiModel">-</b></div>
+          <div class="hi-chip"><span class="k">FW</span><b id="hiFw">-</b></div>
+          <div class="hi-chip"><span class="k">Chain</span><b id="hiChain">-</b></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <main id="loader" hidden>
+    <section class="hero card center postjb-card home-panel">
+      <div class="home-deco" aria-hidden="true">
+        <div class="home-title" id="titleMsg"><span class="wk">PS4</span> 9.00 - 14.05 Jailbreak</div>
+        <div class="home-div">
+          <i></i>
+          <svg class="home-lock" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#ffe566"/>
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="#ffe566" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="15.3" r="1.6" fill="#fff"/>
+            <rect x="11.3" y="15.8" width="1.4" height="3" rx=".7" fill="#fff"/>
+          </svg>
+          <i></i>
+        </div>
+      </div>
+      <p class="pill-run" id="status" aria-live="polite">Preparing...</p>
+      <div id="runSteps" aria-label="Progress">
+        <span class="rstep" data-step="1">1. Preparing</span>
+        <span class="rstep" data-step="2">2. Jailbreaking</span>
+        <span class="rstep" data-step="3">3. Done</span>
+      </div>
+      <p id="elapsedMsg">0s</p>
+      <p id="msg" aria-live="polite">DONE</p>
+      <div id="successMsg" aria-live="polite">Jailbroken</div>
+      <div id="failMsg" aria-live="polite">Jailbreak failed - refresh the page and try again</div>
+    </section>
+
+    <section class="card postjb-info" id="loaderInfo" aria-label="Payloads and console">
+      <p class="label">Payloads</p>
+      <div id="payloadList" class="hi-row">
+        <div id="plGoldhen" class="hi-chip off"><span class="k">GoldHEN</span><b id="plGoldhenTag">WAIT</b></div>
+      </div>
+      <p class="label">Console</p>
+      <div class="hi-row postjb-meta">
+        <div class="hi-chip"><span class="k">Model</span><b id="ldModel">-</b></div>
+        <div class="hi-chip"><span class="k">FW</span><b id="ldFw">-</b></div>
+        <div class="hi-chip"><span class="k">Chain</span><b id="ldChain">-</b></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="settings card" id="settingsPanel" aria-label="Options">
+    <p class="label">Options</p>
+    <p class="label slim">Payload</p>
+    <div class="opt" id="payloadTile">
+      <span class="t">GoldHEN</span>
+      <span class="d" id="payloadVer">v2.4b19</span>
+    </div>
+    <p class="hint" id="payloadHint">GoldHEN for FW 9.00 - 14.05</p>
+    <div class="recent-head">
+      <p class="label slim">Recent</p>
+      <span class="mini" id="historyClear" tabindex="0" role="button">Clear Log</span>
+    </div>
+    <div id="historyList" class="history"></div>
+    <p class="hint" id="historyEmpty">No runs yet</p>
+  </section>
+
+  <footer id="footer"><b>Developed by <a href="https://github.com/X-F1REBALL-X" target="_blank" rel="noopener">X-F1REBALL-X</a></b></footer>
+</div>
+
+<div id="wrap" style="display:none"><div id="state"></div><div id="out"></div></div>
+<div id="ramBox" style="display:none"></div>
+<div id="spin"></div>
+
+<script>
+(function(){
+  var PAYLOAD = 'GoldHEN v2.4b19';
+  var CHAIN = 'Afterglow';
+  function isFw1404() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.04';
+  }
+  function isFw1405() {
+    var ua = navigator.userAgent || '';
+    var m = /PlayStation\s+4[\/ ](\d+)\.(\d+)/i.exec(ua);
+    if (!m) return false;
+    var minor = parseInt(m[2], 16).toString(16);
+    if (minor.length < 2) minor = '0' + minor;
+    return (m[1] + '.' + minor) === '14.05';
+  }
+  function alreadyDone() {
+    try { return sessionStorage.getItem('fb_jb_done') === '1'; } catch (e) { return false; }
+  }
+  var b = document.getElementById('run');
+  var elapsedMsgEl = document.getElementById('elapsedMsg');
+  var msgEl = document.getElementById('msg');
+  var successMsgEl = document.getElementById('successMsg');
+  var failMsgEl = document.getElementById('failMsg');
+  var statusEl = document.getElementById('status');
+  var splash = document.getElementById('splash');
+  var loader = document.getElementById('loader');
+  if (!b) return;
+
+  var KEY = 'fb-started';
+  var COUNT = 'fb-auto-n';
+  var AUTOKEY = 'ps4jb-autostart';
+  var MODELKEY = 'ps4jb-model';
+  var IPKEY = 'ps4jb-ip';
+  try { localStorage.removeItem(AUTOKEY); } catch (e) {}
+  function autoEnabled() { return false; }
+  var LIMIT = 10;
+  var starting = false;
+  var elapsedTimer = 0;
+  var elapsedStart = 0;
+
+  var elapsedFrozen = false;
+  var elapsedFinalMs = 0;
+  var HISTORY_KEY = 'ps4jb-run-history';
+  function formatElapsed(ms) {
+    var sec = Math.floor(Math.max(0, +ms) / 1000);
+    return sec + 's';
+  }
+  function formatLocalDateTime(ms) {
+    var d = new Date(typeof ms === 'number' ? ms : Date.now());
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return p(d.getMonth() + 1) + '-' + p(d.getDate())
+      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  function paintElapsed(str) {
+    if (elapsedMsgEl) elapsedMsgEl.textContent = str || '';
+  }
+  function startElapsed() {
+    if (elapsedFrozen) return;
+    if (elapsedStart && elapsedTimer) return;
+    elapsedFrozen = false;
+    elapsedFinalMs = 0;
+    elapsedStart = Date.now();
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (isFw1405()) {
+      clearAuto();
+      try { sessionStorage.removeItem('x1408s_try'); } catch (e1405) {}
+      try { sessionStorage.setItem('fb_1405_run_once', '1'); } catch (eR) {}
+      location.replace('1405/index.html');
+      return;
+    }
+    if (isFw1404()) {
+      paintElapsed('');
+      return;
+    }
+    paintElapsed(formatElapsed(0));
+    elapsedTimer = setInterval(function () {
+      if (!elapsedStart || elapsedFrozen) return;
+      paintElapsed(formatElapsed(Date.now() - elapsedStart));
+    }, 1000);
+  }
+  function freezeElapsed() {
+    if (elapsedFrozen) return;
+    if (!elapsedStart) return;
+    elapsedFrozen = true;
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    elapsedFinalMs = Math.max(0, Date.now() - elapsedStart);
+    paintElapsed(formatElapsed(elapsedFinalMs));
+  }
+  function stopElapsed() {
+    if (elapsedFrozen) {
+      paintElapsed(formatElapsed(elapsedFinalMs || 0));
+      return;
+    }
+    if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+    if (elapsedStart) paintElapsed(formatElapsed(Date.now() - elapsedStart));
+  }
+
+  function setRunStep(step) {
+    try {
+      var box = document.getElementById('runSteps');
+      if (!box) return;
+      var spans = box.getElementsByTagName('span');
+      for (var i = 0; i < spans.length; i++) {
+        var n = parseInt(spans[i].getAttribute('data-step'), 10);
+        if (n < step) spans[i].className = 'rstep done';
+        else if (n === step) spans[i].className = (step === 3) ? 'rstep done' : 'rstep active';
+        else spans[i].className = 'rstep';
+      }
+    } catch (e) {}
+  }
+  window.__fbSetStep = setRunStep;
+
+  window.__fbStartElapsed = function () {
+    try {
+      elapsedFrozen = false;
+      elapsedFinalMs = 0;
+      elapsedStart = 0;
+      if (elapsedTimer) { clearInterval(elapsedTimer); elapsedTimer = 0; }
+      startElapsed();
+      if (statusEl) statusEl.textContent = 'Please wait...';
+      setRunStep(2);
+    } catch (e) {}
+  };
+
+  function loadHistory() {
+    try {
+      var raw = localStorage.getItem(HISTORY_KEY) || '[]';
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveHistoryEntry(entry) {
+    var arr = loadHistory();
+    if (entry && !entry.ts) entry.ts = Date.now();
+    arr.unshift(entry);
+    if (arr.length > 12) arr = arr.slice(0, 12);
+    try { localStorage.setItem(HISTORY_KEY, JSON.stringify(arr)); } catch (e) {}
+    renderHistory();
+  }
+  function recordRun(result) {
+    var ms = elapsedFinalMs || (elapsedStart ? (Date.now() - elapsedStart) : 0);
+    var fw = '-';
+    try {
+      var el = document.getElementById('hiFw');
+      if (el && el.textContent) fw = el.textContent;
+    } catch (e) {}
+    saveHistoryEntry({
+      ts: Date.now(),
+      chain: CHAIN || 'Afterglow',
+      fw: fw,
+      result: result,
+      ms: ms,
+      duration: formatElapsed(ms)
+    });
+  }
+  function renderHistory() {
+    var list = document.getElementById('historyList');
+    var empty = document.getElementById('historyEmpty');
+    if (!list) return;
+    var arr = loadHistory();
+    list.innerHTML = '';
+    if (!arr.length) {
+      if (empty) empty.hidden = false;
+      return;
+    }
+    if (empty) empty.hidden = true;
+    for (var i = 0; i < Math.min(arr.length, 6); i++) {
+      var e = arr[i];
+      var row = document.createElement('div');
+      row.className = 'hrow';
+      var left = document.createElement('span');
+      left.className = 'hmeta';
+      if (e.ts) {
+        var ds = document.createElement('span');
+        ds.className = 'hdate';
+        ds.textContent = formatLocalDateTime(e.ts);
+        left.appendChild(ds);
+      }
+      var right = document.createElement('span');
+      var cls = e.result === 'ok' ? 'ok' : 'fail';
+      right.className = cls + ' hdur';
+      var dur = e.duration || (e.ms != null ? formatElapsed(e.ms) : '');
+      right.textContent = (e.result === 'ok' ? 'OK' : 'FAIL') + (dur ? ('  ' + dur) : '');
+      row.appendChild(left);
+      row.appendChild(right);
+      list.appendChild(row);
+    }
+  }
+  window.__fbRecordRun = recordRun;
+
+  function clearHistory() {
+    try { localStorage.setItem(HISTORY_KEY, '[]'); } catch (e) {}
+    renderHistory();
+  }
+  (function bindHistoryClear() {
+    var btn = document.getElementById('historyClear');
+    if (!btn) return;
+    function go() { if (!window.confirm || window.confirm('Clear run history?')) clearHistory(); }
+    btn.onclick = go;
+    btn.onkeydown = function (e) {
+      var k = e.keyCode || e.which;
+      if (k === 13 || k === 32) { go(); if (e.preventDefault) e.preventDefault(); }
+    };
+  })();
+
+  function setText(id, v) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = v || '-';
+  }
+
+  function cookieGet(name) {
+    try {
+      var parts = String(document.cookie || '').split(';');
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i].replace(/^\s+/, '');
+        if (p.indexOf(name + '=') === 0) return decodeURIComponent(p.slice(name.length + 1));
+      }
+    } catch (e) {}
+    return '';
+  }
+  function cookieSet(name, val) {
+    var s = name + '=' + encodeURIComponent(val) + '; path=/; max-age=31536000';
+    try { if (location.protocol === 'https:') s += '; Secure'; } catch (e) {}
+    try { document.cookie = s; } catch (e2) {}
+  }
+  function qsGet(name) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      if (!q) return '';
+      var parts = q.split('&');
+      for (var i = 0; i < parts.length; i++) {
+        var kv = parts[i].split('=');
+        var k = kv[0] || '';
+        try { k = decodeURIComponent(k); } catch (e0) {}
+        if (k === name) {
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { return decodeURIComponent(v); } catch (e1) { return v; }
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function qsSet(model, ip) {
+    try {
+      var q = location.search || '';
+      if (q.charAt(0) === '?') q = q.slice(1);
+      var map = {};
+      if (q) {
+        var parts = q.split('&');
+        for (var i = 0; i < parts.length; i++) {
+          if (!parts[i]) continue;
+          var kv = parts[i].split('=');
+          var k = kv[0] || '';
+          try { k = decodeURIComponent(k); } catch (e0) {}
+          var v = kv.length > 1 ? kv.slice(1).join('=') : '';
+          try { v = decodeURIComponent(v); } catch (e1) {}
+          map[k] = v;
+        }
+      }
+      if (model) map.m = model; else if (model === '') delete map.m;
+      if (ip) map.ip = ip; else if (ip === '') delete map.ip;
+      var out = [];
+      for (var k2 in map) {
+        if (!Object.prototype.hasOwnProperty.call(map, k2)) continue;
+        out.push(encodeURIComponent(k2) + '=' + encodeURIComponent(map[k2]));
+      }
+      var search = out.length ? ('?' + out.join('&')) : '';
+      history.replaceState(null, '', location.pathname + search + (location.hash || ''));
+    } catch (e) {}
+  }
+  var IDB_NAME = 'ps4jb';
+  var IDB_STORE = 'kv';
+  function idbOpen(cb) {
+    try {
+      if (isFw1404() || !window.indexedDB) { cb(null); return; }
+      var req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = function (e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+      };
+      req.onsuccess = function (e) { cb(e.target.result); };
+      req.onerror = function () { cb(null); };
+    } catch (e) { cb(null); }
+  }
+  function idbSet(key, val) {
+    idbOpen(function (db) {
+      if (!db) return;
+      try {
+        var tx = db.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(String(val || ''), key);
+      } catch (e) {}
+    });
+  }
+  function idbGet(key, cb) {
+    idbOpen(function (db) {
+      if (!db) { cb(''); return; }
+      try {
+        var tx = db.transaction(IDB_STORE, 'readonly');
+        var r = tx.objectStore(IDB_STORE).get(key);
+        r.onsuccess = function () { cb(r.result ? String(r.result) : ''); };
+        r.onerror = function () { cb(''); };
+      } catch (e) { cb(''); }
+    });
+  }
+  function normalizeModel(v) {
+    if (!v) return '';
+    v = String(v);
+    try { v = decodeURIComponent(v); } catch (e) {}
+    v = v.replace(/\s+/g, ' ').trim();
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + '|' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s*[--\-]?\s*(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + '|' + spaced[2];
+    var only = /(CUH-?[A-Z0-9]+)/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase().replace(/^CUH(?!-)/, 'CUH-');
+      var k = (typeof kindFromCuh === 'function') ? kindFromCuh(code) : '';
+      return k ? (code + '|' + k) : code;
+    }
+    return '';
+  }
+  function kindFromCuh(code) {
+    var m = /CUH-?(\d{2})/i.exec(String(code || ''));
+    if (!m) return '';
+    var n = parseInt(m[1], 10);
+    if (n >= 70) return 'Pro';
+    if (n >= 20) return 'Slim';
+    if (n >= 10) return 'Fat';
+    return '';
+  }
+  function displayModel(v) {
+    if (!v) return '';
+    if (v === 'Fat' || v === 'Slim' || v === 'Pro') return v;
+    var pipe = /^(CUH-[A-Z0-9]+)\|(Fat|Slim|Pro)$/i.exec(v);
+    if (pipe) return pipe[1].toUpperCase() + ' - ' + pipe[2];
+    var spaced = /^(CUH-[A-Z0-9]+)\s+(Fat|Slim|Pro)$/i.exec(v);
+    if (spaced) return spaced[1].toUpperCase() + ' - ' + spaced[2];
+    var only = /^(CUH-[A-Z0-9]+)$/i.exec(v);
+    if (only) {
+      var code = only[1].toUpperCase();
+      var k = kindFromCuh(code);
+      return k ? (code + ' - ' + k) : code;
+    }
+    return String(v);
+  }
+  function cachedModel() {
+    try {
+      var v = normalizeModel(localStorage.getItem(MODELKEY) || '');
+      if (v) return v;
+    } catch (e) {}
+    return normalizeModel(cookieGet(MODELKEY));
+  }
+  function syncPersistUrl() {
+    var m = cachedModel() || '';
+    var ip = '';
+    try { ip = window.__fbIp || localStorage.getItem(IPKEY) || ''; } catch (e) { ip = window.__fbIp || ''; }
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    qsSet(m || null, ip || null);
+  }
+  function saveModel(kind) {
+    var v = normalizeModel(kind);
+    if (!v) return;
+    try { localStorage.setItem(MODELKEY, v); } catch (e) {}
+    cookieSet(MODELKEY, v);
+    idbSet(MODELKEY, v);
+    syncPersistUrl();
+    detectInfo();
+  }
+  function saveIp(ip) {
+    if (!ip || ip === '-' || ip === '0.0.0.0' || String(ip).indexOf('127.') === 0) return;
+    try { localStorage.setItem(IPKEY, ip); } catch (e) {}
+    cookieSet(IPKEY, ip);
+    idbSet(IPKEY, ip);
+    window.__fbIp = ip;
+    syncPersistUrl();
+    detectInfo();
+  }
+  window.__fbSaveModel = saveModel;
+  window.__fbSaveIp = saveIp;
+  (function loadPersisted() {
+    var m = cachedModel();
+    var ip = '';
+    try { ip = localStorage.getItem(IPKEY) || ''; } catch (e) {}
+    if (!ip) ip = cookieGet(IPKEY) || '';
+    if (!m) {
+      var um = normalizeModel(qsGet('m'));
+      if (um) {
+        try { localStorage.setItem(MODELKEY, um); } catch (e1) {}
+        cookieSet(MODELKEY, um);
+        idbSet(MODELKEY, um);
+        m = um;
+      }
+    }
+    if (!ip) {
+      var uip = qsGet('ip');
+      if (uip && uip !== '0.0.0.0' && String(uip).indexOf('127.') !== 0) {
+        try { localStorage.setItem(IPKEY, uip); } catch (e2) {}
+        cookieSet(IPKEY, uip);
+        idbSet(IPKEY, uip);
+        ip = uip;
+      }
+    }
+    if (ip) window.__fbIp = ip;
+    if (!m) {
+      idbGet(MODELKEY, function (vm) {
+        vm = normalizeModel(vm);
+        if (!vm || cachedModel()) return;
+        try { localStorage.setItem(MODELKEY, vm); } catch (e3) {}
+        cookieSet(MODELKEY, vm);
+        detectInfo();
+      });
+    }
+    if (!ip) {
+      idbGet(IPKEY, function (vi) {
+        if (!vi || window.__fbIp) return;
+        if (vi === '0.0.0.0' || String(vi).indexOf('127.') === 0) return;
+        try { localStorage.setItem(IPKEY, vi); } catch (e4) {}
+        cookieSet(IPKEY, vi);
+        window.__fbIp = vi;
+        detectInfo();
+      });
+    }
+  })();
+
+  function detectInfo() {
+    var ua = navigator.userAgent || '';
+    var fw = '-';
+    var model = '-';
+    var m = /PlayStation\s*4[\/\s]+(\d+\.\d+)/i.exec(ua);
+    if (m) { fw = m[1]; model = 'PlayStation 4'; }
+    else if (/PlayStation\s*4/i.test(ua)) { model = 'PlayStation 4'; }
+    else if (/PlayStation\s*5/i.test(ua)) {
+      model = 'PlayStation 5';
+      var m5 = /PlayStation\s*5[\/\s]+(\d+\.\d+)/i.exec(ua);
+      if (m5) fw = m5[1];
+    }
+    var kind = cachedModel();
+    if (kind) model = displayModel(kind) || kind;
+    else if (!model || model === '-') model = 'PlayStation 4';
+    CHAIN = isFw1405() ? 'FontFace' : (isFw1404() ? 'AF_UNIX' : 'Afterglow');
+    setText('hiModel', model);
+    setText('hiFw', fw);
+    setText('hiChain', CHAIN);
+    setText('ldModel', model);
+    setText('ldFw', fw);
+    setText('ldChain', CHAIN);
+    if (fw && fw !== '-') {
+      setText('appVer', '9.00-14.05');
+      var ht = document.querySelector('.home-title');
+      if (ht) ht.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
+      var tm = document.getElementById('titleMsg');
+      if (tm) tm.innerHTML = '<span class="wk">PS4</span> ' + fw + ' Jailbreak';
+      var ph = document.getElementById('payloadHint');
+      if (ph) ph.textContent = 'GoldHEN for FW ' + fw;
+    }
+  }
+  detectInfo();
+
+  renderHistory();
+
+  (function detectIp() {
+    if (isFw1404() || isFw1405()) return;
+    var RTC = window.RTCPeerConnection || window.webkitRTCPeerConnection;
+    if (!RTC) return;
+    var pc;
+    try {
+      pc = new RTC({ iceServers: [] });
+    } catch (e) { return; }
+    function take(c) {
+      if (!c) return;
+      var m = /([0-9]{1,3}(?:\.[0-9]{1,3}){3})/.exec(c);
+      if (!m) return;
+      var ip = m[1];
+      if (ip === '0.0.0.0' || ip.indexOf('127.') === 0) return;
+      window.__fbIp = ip;
+      detectInfo();
+    }
+    try {
+      pc.createDataChannel('x');
+      pc.onicecandidate = function (ev) {
+        if (ev && ev.candidate && ev.candidate.candidate) take(ev.candidate.candidate);
+      };
+      pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).catch(function () {});
+      setTimeout(function () {
+        try {
+          var s = pc.localDescription && pc.localDescription.sdp;
+          if (s) {
+            var lines = s.split('\n');
+            for (var i = 0; i < lines.length; i++) {
+              if (lines[i].indexOf('c=IN IP4 ') === 0) take(lines[i]);
+            }
+          }
+        } catch (e2) {}
+        try { pc.close(); } catch (e3) {}
+      }, 800);
+    } catch (e4) {
+      try { pc.close(); } catch (e5) {}
+    }
+  })();
+
+  function showLoader() {
+    if (splash) { splash.hidden = true; splash.setAttribute('aria-hidden', 'true'); }
+    if (loader) { loader.hidden = false; }
+  }
+
+  function setPayloadTag(tag, cls) {
+    var el = document.getElementById('plGoldhenTag');
+    var chip = document.getElementById('plGoldhen');
+    if (el) el.textContent = tag;
+    if (chip) chip.className = 'hi-chip' + (cls ? (' ' + cls) : ' off');
+  }
+  window.__fbSetPayload = function (ok) {
+    if (ok) setPayloadTag('LOADED', 'on');
+    else setPayloadTag('FAIL', 'off');
+  };
+
+  function clearAuto() {
+    try { sessionStorage.removeItem(KEY); } catch (e) {}
+    try { sessionStorage.removeItem(COUNT); } catch (e) {}
+  }
+  function markStarted() {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  function wasStarted() {
+    try { return sessionStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+  }
+  function autoCount() {
+    try { return parseInt(sessionStorage.getItem(COUNT) || '0', 10) || 0; } catch (e) { return 0; }
+  }
+  function bumpAuto() {
+    var n = autoCount() + 1;
+    try { sessionStorage.setItem(COUNT, String(n)); } catch (e) {}
+    return n;
+  }
+  function applyRetryStyle() {
+    if (!wasStarted()) return;
+    b.textContent = 'Auto Retry';
+    b.className = 'retry';
+    var sub = document.getElementById('sub');
+    if (sub) sub.textContent = 'Press Auto Retry when ready';
+    detectInfo();
+  }
+  window.__fbShowRetry = function () { applyRetryStyle(); };
+
+  function startOnce() {
+    if (starting || b.disabled || alreadyDone()) return;
+    if (document.body.className.indexOf('done') >= 0) return;
+    starting = true;
+    b.disabled = true;
+    document.body.className = 'running';
+    showLoader();
+    setPayloadTag('WAIT', 'off');
+    if (elapsedMsgEl) elapsedMsgEl.textContent = '';
+    if (statusEl) statusEl.textContent = 'Preparing...';
+    setRunStep(1);
+    /* Timer starts only when the real jailbreak chain begins (__fbStartElapsed). */
+    detectInfo();
+    if (isFw1404()) {
+      window.selectedPayload = 'goldhen';
+      window.__fbRunning1404 = true;
+      window.__fbFail1404Once = 0;
+      try {
+        var rawQuery = location.search || location.hash.slice(1);
+        var origParams = new URLSearchParams(rawQuery);
+        origParams.delete('webhook');
+        origParams.delete('webhook_ck');
+        var origQs = origParams.toString();
+        var origUrl = location.pathname + (origQs ? ((location.search ? '?' : '#') + origQs) : '');
+        var q1404 = new URLSearchParams(rawQuery);
+        q1404.delete('webhook');
+        q1404.delete('webhook_ck');
+        q1404.set('payload', 'goldhen');
+        if (!q1404.has('h1')) q1404.set('h1', '1');
+        if (!q1404.has('repl')) q1404.set('repl', '1');
+        if (!q1404.has('verbose')) q1404.set('verbose', '0');
+        if (!q1404.has('slots')) q1404.set('slots', '5000000');
+        if (!q1404.has('primattempts')) q1404.set('primattempts', '3');
+        var qs1404 = q1404.toString();
+        window.__gr1404Query = qs1404;
+        try {
+          history.replaceState(null, '', location.pathname + (location.search ? '?' : '#') + qs1404);
+        } catch (eR1) {
+          window.__gr1404ReplaceErr = String((eR1 && eR1.message) || eR1);
+        }
+        if (location.search.indexOf('slots=') < 0 && location.hash.indexOf('slots=') < 0) {
+          try { location.hash = qs1404; } catch (eR2) {}
+        }
+        window.__cleanBar = function () {
+          try { history.replaceState(null, '', origUrl); } catch (eR3) {}
+        };
+      } catch (eQ) {}
+      try { if (typeof window.__fbStartElapsed === 'function') window.__fbStartElapsed(); } catch (eE) {}
+      var s14 = document.createElement('script');
+      s14.type = 'module';
+      s14.src = './js/jb.js';
+      s14.onerror = function () {
+        starting = false;
+        window.__fbRunning1404 = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eR) {}
+        stopElapsed();
+        document.body.className = 'fail';
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      };
+      document.body.appendChild(s14);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'src/main.js?v=ghb19';
+    s.onload = function () {
+      try { if (typeof window.__wobStart === 'function') window.__wobStart(); } catch (e) {}
+    };
+    s.onerror = function () {
+      starting = false;
+      freezeElapsed();
+      try { recordRun('fail'); } catch (eR) {}
+      stopElapsed();
+      document.body.className = 'fail';
+      showLoader();
+      setPayloadTag('FAIL', 'off');
+      if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+      if (failMsgEl) failMsgEl.style.display = 'block';
+      clearAuto();
+      detectInfo();
+    };
+    document.body.appendChild(s);
+  }
+
+  b.onclick = function () {
+    try { if (sessionStorage.getItem('fb_jb_done') === '1') { var s=document.getElementById('sub'); if (s) s.textContent='Already jailbroken this session. Close browser to retry.'; return; } } catch (e) {}
+
+    if (b.disabled) return;
+    try { sessionStorage.setItem(COUNT, '0'); } catch (e) {}
+    markStarted();
+    startOnce();
+  };
+
+  window.__fbOnSoftFail = function () {
+    if (!wasStarted()) return;
+    if (document.body.className.indexOf('done') >= 0) { clearAuto(); return; }
+    freezeElapsed();
+    stopElapsed();
+    setPayloadTag('WAIT', 'off');
+    applyRetryStyle();
+    var n = bumpAuto();
+    if (n > LIMIT) {
+      try { recordRun('fail'); } catch (eR) {}
+      starting = false;
+      try {
+        var bb = document.getElementById('run');
+        if (bb) { bb.disabled = false; applyRetryStyle(); }
+      } catch (e) {}
+      return;
+    }
+    /* Only log the final give-up - intermediate auto-retries clutter Recent. */
+    if (statusEl) statusEl.textContent = 'Retrying (' + n + '/' + LIMIT + ')...';
+    /* Same short gap as origin/master (repo almost lands first try). */
+    setTimeout(function () {
+      try { location.reload(); } catch (e) {}
+    }, 100);
+  };
+
+  window.__fbOnDone = function () {
+    try { setRunStep(3); } catch (eSt) {}
+    if (window.__fbDoneOnce) return;
+    window.__fbDoneOnce = 1;
+    if (isFw1404()) {
+      try { if (bodyObs) bodyObs.disconnect(); } catch (eO) {}
+    }
+    try { sessionStorage.setItem('fb_jb_done', '1'); } catch (eS) {}
+    clearAuto();
+    freezeElapsed();
+    try { recordRun('ok'); } catch (eR) {}
+    stopElapsed();
+    try { if (typeof window.__fbSetPayload === 'function') window.__fbSetPayload(true); } catch (e) {}
+    /* Stay on the loader card showing the 3. Done state and elapsed time. */
+    try { document.body.className = 'done'; } catch (eB) {}
+    try { showLoader(); } catch (eL) {}
+    try { detectInfo(); } catch (eI) {}
+  };
+  var hide = function () {
+    var w = document.getElementById('wrap');
+    var o = document.getElementById('out');
+    var r = document.getElementById('ramBox');
+    if (w) { w.style.display = 'none'; w.hidden = true; }
+    if (o) { o.style.display = 'none'; }
+    if (r) { r.style.display = 'none'; }
+    if (document.body.className.indexOf('log') >= 0) {
+      document.body.className = document.body.className.replace(/\blog\b/g, '').replace(/^\s+|\s+$/g, '');
+      if (document.body.className.indexOf('done') < 0 && document.body.className.indexOf('fail') < 0) {
+        document.body.className = (document.body.className + ' running').replace(/^\s+/, '');
+      }
+    }
+    if (window.__fbRunning1404) {
+      var cls = ' ' + String(document.body.className || '') + ' ';
+      if (cls.indexOf(' done ') >= 0 && !window.__fbDoneOnce) {
+        window.__fbRunning1404 = false;
+        try { if (typeof window.__fbOnDone === 'function') window.__fbOnDone(); } catch (eD) {}
+      } else if (cls.indexOf(' fail ') >= 0 && !window.__fbFail1404Once) {
+        window.__fbFail1404Once = 1;
+        window.__fbRunning1404 = false;
+        starting = false;
+        freezeElapsed();
+        try { recordRun('fail'); } catch (eF) {}
+        stopElapsed();
+        showLoader();
+        setPayloadTag('FAIL', 'off');
+        if (msgEl) { msgEl.textContent = 'FAILED'; msgEl.className = 'bad'; }
+        if (failMsgEl) failMsgEl.style.display = 'block';
+        clearAuto();
+        detectInfo();
+      }
+    }
+  };
+  hide();
+  var bodyObs = null;
+  if (typeof MutationObserver !== 'undefined') {
+    bodyObs = new MutationObserver(hide);
+    bodyObs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* AppCache offline handler */
+  (function bindAppCache() {
+    var ac = window.applicationCache;
+    if (!ac) return;
+    function setSub(t) {
+      if (starting || alreadyDone()) return;
+      var el = document.getElementById('sub');
+      if (el) el.textContent = t;
+    }
+    ac.addEventListener('downloading', function () { setSub('Caching offline files...'); }, false);
+    ac.addEventListener('progress', function (e) {
+      if (e && e.total) setSub('Caching ' + Math.round(e.loaded / e.total * 100) + '%...');
+    }, false);
+    ac.addEventListener('cached', function () { setSub('Cached offline - Press Start when ready'); }, false);
+    ac.addEventListener('noupdate', function () { setSub('Offline cache ready - Press Start'); }, false);
+    ac.addEventListener('updateready', function () {
+      try { ac.swapCache(); } catch (e) {}
+      setSub('Cache updated - Reloading...');
+      setTimeout(function () { window.location.reload(); }, 500);
+    }, false);
+  })();
+
+  if (alreadyDone()) {
+    b.disabled = true;
+    var subDone = document.getElementById('sub');
+    if (subDone) subDone.textContent = 'Already jailbroken this session.';
+  } else if (wasStarted() && document.body.className.indexOf('done') < 0) {
+    applyRetryStyle();
+    setTimeout(function () { startOnce(); }, 250);
+  }
+})();
+</script>
+</body>
+</html>
+
+
+

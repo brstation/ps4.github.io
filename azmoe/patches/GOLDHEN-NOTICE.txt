@@ -1,0 +1,34 @@
+GoldHEN v2.4b19 - patches/goldhen_1404.bin
+==========================================
+
+File:    patches/goldhen_1404.bin (verbatim copy of goldhen.bin from the
+         GoldHEN v2.4b19 release folder)
+Size:    324,984 bytes
+SHA-256: 7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870
+Entry:   0x16ab (head e9 a6 16 00 00), 5 chunks of 0x10000, sum 0x026387a2
+
+Author:  SiSTRo (https://github.com/SiSTRo) and the GoldHEN contributors
+Project: https://github.com/GoldHEN/
+Source:  not public ("Project source code is currently private" - GoldHEN README)
+
+Changelog v2.4b19 (2026-12-16):
+  - Added support for 6.00, 6.02, 6.20, 6.50, 6.51, 6.70 and 14.04
+  - Added Plugin Manager
+  - Added GoldHEN menu to the Quick Menu
+  - Added Auto GoToHome to redirect to Home Screen
+  - Added TeeKay87's HEN Cheats Collection as Cheat Net Source
+  - Added button that forces the update of cheats, patches and plugins
+  - Added progress bar to the update of cheats, patches and plugins
+  - Added new NTP servers
+
+Why this copy is in this repository
+-----------------------------------
+The 14.04 HEN chain (steps 1-2 of stages/01_fire_bh.js) ends by loading a
+flat .bin payload into RWX memory and running it as a thread (H4). The
+original payload is the HEN 2.2.0 blob (patches/hen_1404_v2.bin). GoldHEN
+v2.4b19 is the first GoldHEN build whose changelog lists 14.04, so the page
+offers it as the default payload (select "HEN 2.2.0" to get the old blob).
+
+This file is redistributed unmodified for use with this chain. GoldHEN's
+own bundled third-party licences are in GOLDHEN-LICENSES.txt next to this
+file (copied from the release's LICENSES.txt).

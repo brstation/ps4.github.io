@@ -1,0 +1,258 @@
+
+<!doctype html>
+<html lang="en" manifest="cache.appcache">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>Stand Jailbreak 14.00 - 14.42</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      .cache-status {
+        margin-top: 12px;
+        width: 100%;
+        max-width: 420px;
+      }
+
+      .cache-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 7px;
+        color: #69b4ed;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .cache-track {
+        width: 100%;
+        height: 7px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: rgba(255,255,255,.12);
+      }
+
+      .cache-progress {
+        width: 0%;
+        height: 100%;
+        border-radius: inherit;
+        background: #69b4ed;
+        transition: width .2s ease;
+      }
+
+      #cache-message {
+        margin-top: 6px;
+        color: #aaa;
+        font-size: 11px;
+        letter-spacing: .5px;
+      }
+
+      #cache-message.ready {
+        color: #42d879;
+      }
+
+      #cache-message.error {
+        color: #ff6262;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main class="page">
+      <header class="intro">
+        <div class="brand-row">
+          <div class="brand-copy">
+            <h1>Jailbreak 14.00 - 14.42</h1>
+
+            <div class="cache-status">
+              <div class="cache-label">
+                <span>CACHE</span>
+                <span id="cache-percent">0%</span>
+              </div>
+
+              <div class="cache-track">
+                <div class="cache-progress" id="cache-progress"></div>
+              </div>
+
+              <div id="cache-message" aria-live="polite">
+                CACHE: INITIALIZING...
+              </div>
+            </div>
+
+            <p class="fw-detect" id="fw-detect"
+               aria-live="polite" hidden>
+              Detecting firmware…
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="console" aria-label="Jailbreak logs">
+        <div class="console-header">
+          <div class="console-heading">
+            <h2>Logs</h2>
+          </div>
+
+          <span class="console-status">
+            <span class="status-dot" id="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </span>
+        </div>
+
+        <div class="log-output" id="log-output"
+             role="log"
+             aria-live="polite"
+             aria-relevant="additions">
+          <pre id="console"></pre>
+        </div>
+
+        <div class="console-footer">
+          <span>CONSOLE OUTPUT</span>
+          <span id="log-count">native bootstrap</span>
+        </div>
+      </section>
+
+      <p id="success-banner"
+         class="success-banner"
+         role="status"
+         hidden></p>
+
+      <p id="restart-banner"
+         class="restart-banner"
+         role="alert"
+         hidden>
+        Something failed &mdash; please
+        <strong>restart your PS5</strong>
+        and reload this page to try again.
+      </p>
+    </main>
+
+    <!-- CACHE MANAGER -->
+    <script>
+      (function () {
+        const percent =
+          document.getElementById("cache-percent");
+
+        const progress =
+          document.getElementById("cache-progress");
+
+        const message =
+          document.getElementById("cache-message");
+
+        let started = false;
+
+        function update(value, text, state) {
+          const amount = Math.max(
+            0,
+            Math.min(100, Math.round(value))
+          );
+
+          percent.textContent = amount + "%";
+          progress.style.width = amount + "%";
+          message.textContent = "CACHE: " + text;
+          message.className = state || "";
+        }
+
+        // Load core.js first, then main.js
+        function startScripts() {
+          if (started) return;
+          started = true;
+
+          update(100, "READY - STARTING SCRIPTS", "ready");
+
+          function loadScript(src, callback) {
+            const script = document.createElement("script");
+
+            script.src = src;
+            script.async = false;
+
+            script.onload = function () {
+              if (callback) callback();
+            };
+
+            script.onerror = function () {
+              update(100, "SCRIPT ERROR: " + src, "error");
+            };
+
+            document.body.appendChild(script);
+          }
+
+          loadScript("src/core.js", function () {
+            loadScript("src/main.js");
+          });
+        }
+
+        // AppCache support check
+        if (!("applicationCache" in window)) {
+          update(0, "NOT SUPPORTED BY THIS BROWSER", "error");
+          return;
+        }
+
+        const appCache = window.applicationCache;
+
+        function ready() {
+          update(100, "READY", "ready");
+          startScripts();
+        }
+
+        function checkStatus() {
+          switch (appCache.status) {
+            case appCache.IDLE:
+            case appCache.UPDATEREADY:
+              ready();
+              break;
+
+            case appCache.CHECKING:
+              update(0, "CHECKING...", "");
+              break;
+
+            case appCache.DOWNLOADING:
+              update(0, "DOWNLOADING...", "");
+              break;
+
+            case appCache.OBSOLETE:
+              update(0, "OBSOLETE", "error");
+              break;
+
+            case appCache.UNCACHED:
+            default:
+              update(0, "INITIALIZING...", "");
+              break;
+          }
+        }
+
+        appCache.addEventListener("checking", function () {
+          update(0, "CHECKING...", "");
+        });
+
+        appCache.addEventListener("downloading", function () {
+          update(0, "DOWNLOADING...", "");
+        });
+
+        appCache.addEventListener("progress", function (event) {
+          if (event.total > 0) {
+            const value =
+              (event.loaded / event.total) * 100;
+
+            update(value, "DOWNLOADING...", "");
+          }
+        });
+
+        appCache.addEventListener("cached", ready);
+        appCache.addEventListener("noupdate", ready);
+        appCache.addEventListener("updateready", ready);
+
+        appCache.addEventListener("error", function () {
+          update(0, "ERROR", "error");
+        });
+
+        appCache.addEventListener("obsolete", function () {
+          update(0, "OBSOLETE", "error");
+        });
+
+        checkStatus();
+      })();
+    </script>
+  </body>
+</html>

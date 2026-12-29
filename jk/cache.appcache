@@ -1,0 +1,10 @@
+CACHE MANIFEST
+# PS4JB // AURORA SHELL — By:JoppeLe — https://github.com/JoppeLe
+# version v5-aurora
+
+CACHE:
+aurora.css
+launch.js
+
+NETWORK:
+*

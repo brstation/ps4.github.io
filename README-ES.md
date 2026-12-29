@@ -1,0 +1,25 @@
+# Exploit WebKit de PS4 (4.50 – 14.05)
+
+Una colección de hosts de exploits WebKit para PlayStation 4 y sus forks, alojados en un único repositorio y ejecutándose en el navegador de la consola.
+
+## Uso
+
+Abre el navegador en tu PS4 y accede a https://ps4.dpdns.org
+
+## Créditos
+
+- **Jordy** — SLOPKIT, el WebKit de PS5.
+- **Equipo GoldHEN** — `payload.bin` es
+  [GoldHEN](https://github.com/GoldHEN/GoldHEN), redistribuido sin modificaciones.
+- El use-after-free de `aio` y la estrategia de recuperación IPv6 `pktopts` detrás de
+  `lapse` y `poops` son investigaciones públicas de la comunidad PS4/PS5. Los blobs de
+  parches del kernel provienen de fuentes de parches publicadas.
+
+- **[rawgame4](https://github.com/rawgame4/rawgame4.github.io)**, **[raw13g](https://github.com/raw13g/raw13g.github.io)**, **[gamerhack](https://github.com/GamerHack/GamerHack.github.io)**, **[psx8](https://github.com/psx8/psx8.github.io)**, **[x-f1reball-x](https://github.com/X-F1REBALL-X/ps4-jb)**, **[webkitty](https://github.com/ArabPixel/WebKitty)**, **[standvideo](https://github.com/StandVideo/All)**, **[nadarepublicano](https://github.com/vinasxexplosao/NADAREPUBLICANOPS4)**, **[polpno](https://github.com/mansoor0x/polpNO)**, **[aminegold0](https://github.com/aminegold0/silverps4hen)**, **[mps](https://github.com/mansoor0x/mps)**, **[well0nez](https://github.com/well0nez/afterglow-web)**, **[kar0218](https://github.com/KAR0218/KAR0218.github.io)**, **[jk](https://github.com/JoppeLe/JK)**, **[jrk](http://selectabr.shop/)**, **[saudidos](https://github.com/saudid0s/1404hen)**, **[gamerready](https://github.com/GamerReady/op1)**, **[mansoor0x-p1](https://github.com/mansoor0x/p1)**, **[b33goldhen](https://github.com/B33goldhen/b33goldhen)**, **[sploit-arch](https://github.com/Sploit-arch/ps4proport)**, **[azmoe](https://github.com/azmoe/1404hen)**, **[exlpo-mansoor0x](https://github.com/mansoor0x/exlpo)**, **[exl-mansoor0x](https://github.com/mansoor0x/exl)**, **[exlpo-zibryanzk](https://github.com/xiBryanZK/exlpo)**, **[ps1405-gm13j](https://github.com/gm13j/ps1405)** — hosts originales, cadenas de kernel, tablas de offsets y trabajo en la capa de distribución.
+
+## Aviso
+
+Para investigaciones y homebrew en dispositivos de tu propiedad. Los exploits de
+kernel pueden provocar bloqueos en la consola o corromper el almacenamiento,
+por lo tanto, no ejecutes este contenido en un sistema que contenga datos que
+no puedas permitirte perder. Nada de lo aquí incluido permite la piratería y no se incluye ningún contenido de juegos.

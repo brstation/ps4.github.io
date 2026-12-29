@@ -1,0 +1,112 @@
+<!doctype html>
+<html class="run" lang="en" manifest="cache.appcache">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Stand Jailbreak 14.04</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Highlight only the loader error message in blue. */
+    #msg { color: #00aaff; }
+    #success {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: none; flex-direction: column; align-items: center; gap: 18px;
+      text-align: center; padding: 0 24px;
+    }
+    body.done #success { display: flex; }
+    body.done #msg { display: none; }
+    #success-check {
+      width: 72px; height: 72px; border-radius: 50%; background: var(--ok);
+      display: flex; align-items: center; justify-content: center;
+      animation: popIn .4s cubic-bezier(.175,.885,.32,1.275) both;
+    }
+    #success-check svg { width: 38px; height: 38px; stroke: #08110c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    #success-check polyline { stroke-dasharray: 50; stroke-dashoffset: 50; animation: drawCheck .35s ease .3s forwards; }
+    #success-label { color: var(--ok); font-size: 22px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+    #success-sub { color: var(--dim); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+    #manualStart {
+      position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      display: none; width: min(300px, calc(100vw - 40px)); padding: 20px;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+      text-align: center;
+    }
+    body.manual #spin, body.manual #msg { display: none; }
+    body.manual #manualStart { display: block; }
+    #manualStart p { margin-bottom: 14px; color: var(--dim); }
+    #manualButton { width: 100%; padding: 11px; border: 1px solid #2f4a3c; border-radius: 5px; background: #16231d; color: var(--ok); font: 700 14px var(--sans); cursor: pointer; }
+    #manualButton:focus { outline: 2px solid var(--ok); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div id="brand"><b>Stand Jailbreak 14.04</b></div>
+  <div id="spin" aria-label="Loading"></div>
+  <div id="msg">Restart your console</div>
+  <div id="success">
+    <div id="success-check"><svg viewBox="0 0 24 24"><polyline points="4,13 9,18 20,7" /></svg></div>
+    <div id="success-label">Jailbreak Successful</div>
+    <div id="success-sub">GoldHEN</div>
+  </div>
+  <div id="manualStart">
+    <p>Autostart is disabled.</p>
+    <button id="manualButton" type="button">Start GoldHEN</button>
+  </div>
+  <div id="wrap"><div id="state"></div><div id="out"></div></div>
+
+  <script>
+    "use strict";
+    var rawQuery = location.search || location.hash.slice(1);
+    var urlParams = new URLSearchParams(rawQuery);
+    // This build exposes GoldHEN only; ignore any HEN selection in an old URL.
+    window.selectedPayload = "goldhen";
+    var autoStart = urlParams.get("autostart") !== "0";
+
+    // 14.04-specific parameters must be present before jb.js imports core.js.
+    var fwMatch = /PlayStation\s+4[\/ ](\d+)\.(\d+)/.exec(navigator.userAgent);
+    if (fwMatch) {
+      var fwMinor = parseInt(fwMatch[2], 16).toString(16);
+      if (fwMinor.length < 2) fwMinor = "0" + fwMinor;
+      if (fwMatch[1] + "." + fwMinor === "14.04") {
+        var q1404 = new URLSearchParams(rawQuery);
+        if (!q1404.has("h1")) q1404.set("h1", "1");
+        if (!q1404.has("repl")) q1404.set("repl", "1");
+        if (!q1404.has("verbose")) q1404.set("verbose", "1");
+        if (!q1404.has("slots")) q1404.set("slots", "5000000");
+        if (!q1404.has("primattempts")) q1404.set("primattempts", "3");
+        q1404.set("payload", "goldhen");
+        window.__gr1404Query = q1404.toString();
+        try {
+          history.replaceState(null, "", location.pathname + (location.search ? "?" : "#") + q1404.toString());
+        } catch (e) {
+          window.__gr1404ReplaceErr = String((e && e.message) || e);
+        }
+      }
+    }
+
+    function loaderError() {
+      document.body.className = "fail";
+      document.getElementById("msg").textContent = "Loader files unavailable. Reload index.html after refreshing the cache.";
+    }
+
+    var loaderStarted = false;
+    function startLoader() {
+      if (loaderStarted) return;
+      loaderStarted = true;
+      document.body.className = "";
+      var script = document.createElement("script");
+      script.type = "module";
+      script.src = "./js/jb.js";
+      script.onerror = loaderError;
+      document.body.appendChild(script);
+    }
+
+    document.getElementById("manualButton").addEventListener("click", startLoader);
+    if (autoStart) {
+      startLoader();
+    } else {
+      document.body.className = "manual";
+    }
+  </script>
+</body>
+</html>

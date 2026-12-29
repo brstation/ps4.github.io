@@ -1,0 +1,24 @@
+# --- local only: never published ---
+/gatetest/
+/stages/03_devid_1404.js
+/PORT-1404.md
+/HEN-BUILD-1404.md
+
+# --- written at run time ---
+# progress log appended by serve_1404.py
+/zrm_log.txt
+
+# --- byte-identical copy of patches/hen_1404_v2.bin ---
+# the loader fetches the patches/ copy; nothing references this one
+/hen_1404_v2.bin
+
+# --- Python bytecode cache ---
+__pycache__/
+*.py[cod]
+
+# --- editor / OS clutter ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store

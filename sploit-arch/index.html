@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS4 Pro Kern R/W</title>
+<style>
+  *{-webkit-box-sizing:border-box;box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#0c1118;color:#eef3f7;
+    font:18px/1.55 Arial,sans-serif;-webkit-user-select:none;user-select:none}
+  #state,#out{display:none!important}
+  main{height:100%;display:-webkit-box;display:-webkit-flex;display:flex;
+    -webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;
+    -webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;
+    -webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:20px}
+  h1{margin:0;font-size:34px;letter-spacing:1px;font-weight:bold}
+  #henbtn,#goldbtn{margin-top:22px;width:70vw;max-width:420px;padding:24px 12px;
+    border:1px solid #3f7d69;border-radius:14px;background:#101a20;
+    font-size:38px;font-weight:bold;letter-spacing:3px}
+  #henbtn{color:#65e6b3}
+  #goldbtn{color:#e6c565;border-color:#7d6f3f}
+  #henbtn:focus{outline:3px solid #65e6b3}
+  #goldbtn:focus{outline:3px solid #e6c565}
+  #henbtn[disabled],#goldbtn[disabled]{color:#9aa6b2;border-color:#39454f}
+  #henbtn.done,#goldbtn.done{color:#62e28e;border-color:#2f8151}
+  #henbtn.bad,#goldbtn.bad{color:#ff756d;border-color:#7a3834}
+  #rail{width:70vw;max-width:420px;height:5px;margin-top:22px;background:#1b242c;
+    border-radius:3px;overflow:hidden}
+  #fill{height:100%;width:0;background:#65e6b3;-webkit-transition:width .3s;transition:width .3s}
+  #fill.done{background:#62e28e} #fill.bad{background:#ff756d}
+  #gostat{margin-top:14px;min-height:22px;color:#6d7b88;
+    font:13px/1.5 Consolas,monospace;direction:ltr;text-align:center}
+  #gostat.ok{color:#62e28e} #gostat.bad{color:#ff756d}
+</style>
+</head>
+<body>
+<div id="state"></div><div id="out"></div>
+<main>
+  <h1>PS4 Pro Kern R/W by ItsSploited</h1>
+  <button id="henbtn" disabled>WAIT</button>
+  <button id="goldbtn" disabled>WAIT</button>
+  <div id="rail"><div id="fill"></div></div>
+  <div id="gostat"></div>
+</main>
+
+<script>
+/* ES5 ONLY on purpose: this runs before anything else on the console.
+   ---------------------------------------------------------------------
+   THE ADDRESS BAR.
+   The bootstrap reads its settings out of location.search, and it is never
+   edited here, so they have to be in the URL when the module loads:
+     chain_afunix.js  repl, verbose, h1, primattempts
+     core.js          slots          <- 5000000 is MEASURED; 500000 gives
+                                        source-covered=false and ADDROF-FAIL
+   They are therefore pushed in with history.replaceState -- no navigation,
+   no second page load -- and taken straight back out again the moment the
+   console's own REPL is up. Waiting for the REPL is not a guess: it only
+   comes up after the whole primitive is built, so every one of those reads
+   is long past by then. (`auto` is NOT read by anything in the chain; the
+   old 14.02 page invented it for its own redirect, which is why there is no
+   redirect here at all.)
+
+   THE PRO DMEM PATH (both HEN and GOLDHEN buttons). model=pro +
+   pro_dmem_manual=1 arm the PS4 Pro DMEM lane inside stages/01_fire_bh.js:
+   occupied blocks of the q=0x41 prime window are owner-queried, a confirm
+   dialog names the range, and the smallest 12-block window (max 768 KiB)
+   is released before the classic fire runs. __gr1404Query keeps the params
+   after __cleanBar() wipes the bar, and __gr1404Log forwards the stage's
+   AA* lines to /t so they reach the log. */
+(function(){
+  var Q = "h1=1&repl=1&verbose=1&slots=5000000&primattempts=3&model=pro&pro_dmem_manual=1";
+  var BARE = location.pathname;
+  function set(q){
+    try{ history.replaceState(null, "", q ? (BARE + "?" + q) : BARE); }catch(e){}
+  }
+  if(location.search.indexOf("slots=")<0) set(Q);
+  window.__gr1404Query = Q;
+  window.__gr1404Lines = [];
+  window.__gr1404Log = function(tag, detail){
+    var line = String(tag) + "  " + (detail == null ? "" : String(detail));
+    try{
+      if(window.__gr1404Lines.length < 300) window.__gr1404Lines.push(line);
+    }catch(e){}
+    /* Static hosting has no /t: the page flips this off once /jbstat 404s. */
+    if(window.__gr1404LogNet === false) return;
+    try{
+      var x = new XMLHttpRequest();
+      x.open("POST", "/t", false);
+      x.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+      x.send("tag=" + encodeURIComponent(tag)
+           + "&detail=" + encodeURIComponent(String(detail == null ? "" : detail)));
+    }catch(e){}
+  };
+  window.__cleanBar = function(){ set(""); };
+})();
+</script>
+
+<script>
+(function(){
+  var hb=document.getElementById("henbtn"),gb=document.getElementById("goldbtn"),
+      s=document.getElementById("gostat"),f=document.getElementById("fill"),
+      armed=false,pressed=false,serverMode=false;
+
+  function get(u,cb){
+    var x=new XMLHttpRequest();
+    x.open("GET",u+(u.indexOf("?")<0?"?":"&")+"_="+(+new Date()),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      var j=null;try{j=JSON.parse(x.responseText);}catch(e){}
+      cb(x.status,j);
+    };
+    try{x.send(null);}catch(e){cb(0,null);}
+  }
+  function getText(u,cb){
+    var x=new XMLHttpRequest();
+    x.open("GET",u+(u.indexOf("?")<0?"?":"&")+"_="+(+new Date()),true);
+    x.onreadystatechange=function(){
+      if(x.readyState!==4)return;
+      if((x.status===200||x.status===0)&&x.responseText)cb(null,x.responseText);
+      else cb("http "+x.status);
+    };
+    try{x.send(null);}catch(e){cb("xhr error");}
+  }
+
+  function armNow(){
+    if(armed||pressed)return;
+    armed=true;clearInterval(arm);
+    if(window.__cleanBar)window.__cleanBar();   /* settings are read; tidy up */
+    hb.disabled=false;hb.textContent="HEN";
+    gb.disabled=false;gb.textContent="GOLDHEN";s.textContent="";
+    try{hb.focus();}catch(e){}
+  }
+
+  /* ARMING. Two hosting shapes, one signal: the primitive's REPL is up.
+     With serve_1404.py the chain long-polls GET /cmd and /jbstat answers
+     JSON with page_alive. On static hosting (GitHub Pages) /jbstat 404s;
+     the chain parks at the REPL and sets window.__gr1404ReplUp, and the
+     page drives the seven gated steps itself through __gr1404Eval. */
+  var waited=0,arm=setInterval(function(){
+    waited+=1000;
+    get("/jbstat",function(st,j){
+      if(j&&typeof j==="object"){
+        serverMode=true;
+        if(j.page_alive)armNow();
+      }else{
+        serverMode=false;
+        window.__gr1404LogNet=false;
+        if(window.__gr1404ReplUp===true)armNow();
+      }
+    });
+    if(waited>240000&&!armed){
+      clearInterval(arm);hb.className="bad";gb.className="bad";s.className="bad";
+      s.textContent="primitive did not come up - cold boot and reload";
+    }
+  },1000);
+
+  /* IN-PAGE RUNNER. The same seven commands, in the same order, behind the
+     same gates serve_1404.py's jb_thread enforces. Step 1 is wrapped so
+     the console answers with the compact summary instead of the whole RA
+     tree (stringifying that in the WebProcess OOMs). A failed gate stops
+     the run before the next step is sent. */
+  var STEP1_PRE="(function(){var __st=(\n",
+      STEP1_POST="\n);var __z=__st&&__st.Z;"
+        +"var __ra=__z&&(__z.RAref||(__z.I_phys&&__z.I_phys.RA));"
+        +"var __k=__ra&&__ra.KXW;"
+        +"var __ae=__k&&__k.after_evict;"
+        +"var __sr=window.__SR||null;"
+        +"return JSON.stringify({JLE:!!(__k&&__k.JLE===true),"
+        +"bad:__ae?__ae.bad:-1,"
+        +"sy_call:!!(__ae&&__ae.sy_call===true),"
+        +"verdict:__sr?__sr.VERDICT:null,"
+        +"uid:__st?__st.uid:null,"
+        +"FATAL:(__st&&__st.FATAL)||null,"
+        +"HALTED:(__st&&(__st.HALTED||(__z&&__z.HALTED)))||null,"
+        +"gate:!!(__z&&__z.F_GATE),"
+        +"alreadyPatched:!!(__ra&&__ra.KX&&__ra.KX.alreadyPatchedAll)});"
+        +"})()";
+
+  /* A step whose JS returns a JSON string can arrive wrapped in one or
+     more layers of JSON string quoting; gate on the union of every layer,
+     exactly like the server's jb_cands. */
+  function cands(v){
+    var s0;
+    if(typeof v==="string")s0=v;
+    else{try{s0=JSON.stringify(v);}catch(e){s0=String(v);}}
+    var list=[s0],t=s0,i,q;
+    for(i=0;i<4;i++){
+      t=t.replace(/^\s+|\s+$/g,"");
+      if(t.length<2||t.charAt(0)!=="\""||t.charAt(t.length-1)!=="\"")break;
+      try{q=JSON.parse(t);}catch(e){break;}
+      if(typeof q!=="string")break;
+      list.push(q);t=q;
+    }
+    return list;
+  }
+  function gateMiss(out,gates){
+    var c=cands(out),g,i,j,ok;
+    for(g=0;g<gates.length;g++){
+      ok=false;
+      for(j=0;j<c.length;j++)if(c[j].indexOf(gates[g])!==-1){ok=true;break;}
+      if(!ok)return gates[g];
+    }
+    return null;
+  }
+
+  function runStatic(btn,kind){
+    var pl=kind==="goldhen"?"GOLDHEN":"HEN";
+    var steps=[
+      ["kernel chain + .text patches","stages/01_fire_bh.js",null,
+       ['"JLE":true','"bad":0,"sy_call":true']],
+      ["safe-exit gate",null,
+       '(function(){return JSON.stringify({safe:window.__SR_SAFE===true,verdict:(window.__SR&&window.__SR.VERDICT)||null});})()',
+       ['"verdict":"SAFE-TO-DIE"']],
+      [pl+" loader","stages/02_hen_def.js",null,["H4 ready"]],
+      ["payload allowlist",null,"H4.load('"+kind+"')",['"passed":true']],
+      ["map RWX + copy",null,"H4.mapit()",['"spotBad":0']],
+      ["byte read-back",null,"H4.check()",['"ready":true']],
+      ["launch",null,"H4.go('LAUNCH')",['"started":true']]
+    ];
+    function stop(n,label,msg){
+      btn.className="bad";btn.textContent="STOP";
+      f.className="bad";s.className="bad";
+      s.textContent="step "+n+" ("+label+"): "+msg;
+    }
+    function next(i){
+      if(i>=steps.length){
+        f.className="done";f.style.width="100%";
+        btn.className="done";btn.textContent="DONE";
+        s.className="ok";s.textContent=pl+" launched";
+        return;
+      }
+      var st=steps[i],n=i+1,label=st[0],gates=st[3];
+      btn.textContent="RUN "+n+"/"+steps.length;
+      f.style.width=Math.round(n/steps.length*100)+"%";
+      s.className="";s.textContent="step "+n+"/"+steps.length+": "+label;
+      function send(code){
+        if(typeof window.__gr1404Eval!=="function"){stop(n,label,"eval hook missing");return;}
+        window.__gr1404Eval(code).then(function(out){
+          var miss=gateMiss(out,gates);
+          if(miss){
+            var raw="";
+            try{raw=typeof out==="string"?out:JSON.stringify(out);}catch(e){raw=String(out);}
+            stop(n,label,"the console's answer lacks "+miss+" -- "+String(raw).slice(0,240));
+            return;
+          }
+          next(n);
+        },function(e){stop(n,label,"eval threw: "+(e&&e.message?e.message:e));});
+      }
+      if(st[1]!==null){
+        getText(st[1],function(err,code){
+          if(err){stop(n,label,"cannot load "+st[1]+" ("+err+")");return;}
+          if(n===1)code=STEP1_PRE+code+STEP1_POST;
+          send(code);
+        });
+      }else send(st[2]);
+    }
+    next(0);
+  }
+
+  /* One run per boot: pressing either button locks both. HEN loads
+     patches/hen_1404_v2.bin, GOLDHEN loads bin/goldhen_b19.bin -- same
+     kernel chain, same loader, payload picked here. */
+  function run(btn,kind){
+    if(btn.disabled||pressed)return;
+    pressed=true;
+    hb.disabled=true;gb.disabled=true;
+    btn.textContent="RUN";
+    s.className="";s.textContent="";
+    if(!serverMode){runStatic(btn,kind);return;}
+    get("/jb?payload="+kind,function(st,j){
+      if(!j||!j.ok){
+        btn.className="bad";s.className="bad";
+        s.textContent=(j&&j.why)||("http "+st);
+        return;
+      }
+      var poll=setInterval(function(){
+        get("/jbstat",function(st2,k){
+          if(!k)return;
+          var tot=k.total||7;
+          f.style.width=Math.round((k.step||0)/tot*100)+"%";
+          if(k.state==="running"){
+            btn.textContent="RUN "+(k.step||0)+"/"+tot;
+            s.textContent=k.phase||"";
+          }else if(k.state==="done"){
+            clearInterval(poll);
+            f.className="done";f.style.width="100%";
+            btn.className="done";btn.textContent="DONE";
+            s.className="ok";s.textContent=(k.payload||kind)+" launched";
+          }else if(k.state==="failed"){
+            clearInterval(poll);
+            f.className="bad";btn.className="bad";btn.textContent="STOP";
+            s.className="bad";s.textContent=k.err||"stopped";
+          }
+        });
+      },1000);
+    });
+  }
+  hb.onclick=function(){run(hb,"hen");};
+  gb.onclick=function(){run(gb,"goldhen");};
+})();
+</script>
+
+<script>
+(function(){
+  var m=document.createElement("script");m.type="module";
+  m.src="./chain_afunix.js?v=fw1404-jb4";document.body.appendChild(m);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+NOTES-bots.md
+host-old/
+
+
+host-1404/zrm_log.txt
+__pycache__/
+*.pyc
+p1-main/
+host-1404/refresh-1404.bat

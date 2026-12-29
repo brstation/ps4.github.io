@@ -1,0 +1,16 @@
+CACHE MANIFEST
+# MANSOOR0X PS4 Offline Cache
+# Version 2026-12-26-02
+
+CACHE:
+./
+./index.html
+./cache.html
+./f.ttf
+./goldhen.bin
+./nexhen.bin
+./rpc_worker.js
+./netlify-hud.js
+
+NETWORK:
+*
