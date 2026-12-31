@@ -19007,8 +19007,6 @@ function makeRpc(worker) {
                     markQuiet("JB" + stepNum + "-RES", raw.slice(0, 800));
                     failMsg = alreadyPatched
                         ? "step 1: kernel already patched (27/27) -- full restart (cold boot) required"
-                        : (out && typeof out.HALTED === "string")
-                        ? "step 1 stopped safely: " + out.HALTED
                         : "step " + stepNum + " (" + label + "): gate failed";
                     allStagesOk = false;
                     break;
@@ -22550,24 +22548,14 @@ function makeRpc(worker) {
         mark("PROOF-SUMMARY-FINAL", "pass=" + passCount + " fail=" + failCount
             + " (incl. teardown)");
 
-        /* A running payload is success: the VERDICT above says reboot=0
-           in that case, so do not tell the user to reboot. */
         const stillDirty = (rebootRequired || committed || committed2)
-            && !(repaired && cleanupDone) && !payloadRunning;
+            && !(repaired && cleanupDone);
         if (stillDirty) {
             mark("REBOOT-REQUIRED", (committed2 ? "TWO aliased pairs are live (0x80 rthdr " + "and 0x100 pktopts). " : "") + "do not keep browsing and do not close the "
                 + "browser normally. power the console off and back on.");
             try {
                 stateEl.textContent = "REBOOT THE CONSOLE";
                 stateEl.className = "bad";
-            } catch (e) { }
-        } else if (payloadRunning) {
-            mark("REBOOT-ADVISORY", "the payload is running (VERDICT reboot=0). "
-                + "A dangling chunk from the double free may remain; if the console "
-                + "misbehaves later, a reboot clears it.");
-            try {
-                stateEl.textContent = "ALL DONE";
-                stateEl.className = "ok";
             } catch (e) { }
         } else if (repaired && cleanupDone) {
             mark("SAFE-TO-EXIT", "chunkX=freed-once-by-fd" + pktoptsTwins[0]
