@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- gr-build 8f2d6c41 -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="refresh" content="5; url=./">
+<title>404 — Stand Jailbreak</title>
+
+<style>
+  *{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+  }
+
+  html,body{
+    min-height:100%;
+  }
+
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    background:#000 url("./img/BG.jpg") center center / cover no-repeat fixed;
+    color:#fff;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    text-align:center;
+  }
+
+  .card{
+    width:calc(100% - 32px);
+    max-width:380px;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:rgba(0,0,0,.90);
+    border:1px solid rgba(255,255,255,.18);
+    border-radius:14px;
+    padding:28px 24px;
+    box-shadow:0 8px 30px rgba(0,0,0,.7);
+    backdrop-filter:blur(6px);
+    -webkit-backdrop-filter:blur(6px);
+  }
+
+  .err{
+    font-family:ui-monospace,Menlo,Consolas,monospace;
+    font-size:48px;
+    font-weight:700;
+    letter-spacing:.02em;
+    line-height:1;
+    text-align:center;
+    color:#fff;
+  }
+
+  .msg{
+    width:100%;
+    font-size:14px;
+    font-weight:600;
+    margin:18px 0 8px;
+    text-align:center;
+    color:#f44;
+  }
+
+  .subtext{
+    width:100%;
+    font-size:12px;
+    color:#888;
+    margin:0;
+    line-height:1.45;
+    text-align:center;
+  }
+
+  .btn{
+    display:block;
+    width:100%;
+    max-width:240px;
+    height:44px;
+    line-height:42px;
+    border-radius:999px;
+    font-size:14px;
+    font-weight:600;
+    text-decoration:none;
+    cursor:pointer;
+    margin-top:20px;
+    background:#fff;
+    color:#090909;
+    border:1px solid transparent;
+    text-align:center;
+  }
+
+  .btn:hover{
+    background:#ddd;
+  }
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="err">404</div>
+
+    <div class="msg">
+      Vous avez saisi une adresse incorrecte. Redirection en cours...
+    </div>
+
+    <div class="subtext">
+      Retour à l’accueil dans <span id="t">5</span> secondes
+    </div>
+
+    <a class="btn" id="home" href="./">
+      Retour à l’accueil
+    </a>
+  </div>
+
+  <script>
+  (function(){
+    "use strict";
+
+    var href = "./";
+
+    var a = document.getElementById("home");
+
+    if(a){
+      a.setAttribute("href",href);
+    }
+
+    var n = 5;
+    var t = document.getElementById("t");
+
+    var iv = setInterval(function(){
+      n--;
+
+      if(t){
+        t.textContent = n;
+      }
+
+      if(n <= 0){
+        clearInterval(iv);
+        location.replace(href);
+      }
+    },1000);
+  })();
+  </script>
+</body>
+</html>

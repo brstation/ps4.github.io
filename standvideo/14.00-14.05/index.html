@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en" manifest="cache.appcache">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+
+<title>Stand Jailbreak 14.00 - 14.05</title>
+
+<style>
+*,*::before,*::after{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,body{
+  min-height:100%;
+  background:#000 url("./img/BG.jpg") center center / cover no-repeat fixed;
+  color:#fff;
+  font:14px/1.7 "Courier New",Courier,monospace;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+body{
+  padding:20px 0;
+}
+
+/* CADRE PRINCIPAL */
+
+#w{
+  width:calc(100% - 40px);
+  max-width:520px;
+  padding:28px 24px;
+  background:rgba(0,0,0,.90);
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:8px;
+  box-shadow:0 10px 40px rgba(0,0,0,.8);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+
+/* TITRE */
+
+.brand{
+  font-size:13px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+}
+
+/* INFORMATIONS */
+
+hr{
+  border:none;
+  border-top:1px solid rgba(255,255,255,.18);
+  margin:16px 0;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  min-height:26px;
+  align-items:baseline;
+  gap:8px;
+}
+
+.lbl{
+  color:#aaa;
+  white-space:nowrap;
+  min-width:80px;
+}
+
+.val{
+  color:#fff;
+  text-align:right;
+  word-break:break-all;
+}
+
+/* ETATS */
+
+.ok{color:#00ff66}
+.warn{color:#ffcc00}
+.err{color:#ff4444}
+.dim{color:#888}
+
+/* SELECTION PAYLOAD */
+
+#picker{
+  margin-top:26px;
+  display:none;
+}
+
+.ptitle{
+  font-size:11px;
+  letter-spacing:.25em;
+  text-transform:uppercase;
+  color:#ddd;
+  margin-bottom:14px;
+  text-align:center;
+}
+
+.btns{
+  display:flex;
+  gap:12px;
+}
+
+.btn{
+  flex:1;
+  padding:14px 0;
+  background:#fff;
+  color:#000;
+  border:none;
+  border-radius:3px;
+  font:bold 13px/1 "Courier New",Courier,monospace;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  text-align:center;
+}
+
+.btn:hover:not(:disabled){
+  background:#ccc;
+}
+
+.btn.ghost{
+  background:#111;
+  color:#fff;
+  border:1px solid #555;
+}
+
+.btn.ghost:hover:not(:disabled){
+  border-color:#aaa;
+  color:#fff;
+}
+
+.btn:focus:not(:disabled){
+  outline:2px solid #0078d7;
+  outline-offset:3px;
+}
+
+.btn:disabled{
+  background:#1a1a1a;
+  color:#555;
+  border-color:#1a1a1a;
+  cursor:not-allowed;
+}
+
+/* MESSAGE */
+
+#note{
+  margin-top:18px;
+  font-size:11px;
+  color:#aaa;
+  min-height:18px;
+  text-align:center;
+}
+
+html[dir="rtl"] .lbl{
+  white-space:normal;
+}
+
+/* MOBILE */
+
+@media(max-width:400px){
+  #w{
+    padding:22px 16px;
+  }
+
+  .btns{
+    gap:8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="w">
+
+  <div class="brand">
+    Jailbreak | 14.00 - 14.05
+  </div>
+
+  <div class="row">
+    <span class="lbl" data-i18n="fw">Firmware</span>
+    <span class="val" id="v-fw">detecting...</span>
+  </div>
+
+  <div class="row">
+    <span class="lbl" data-i18n="support">Support</span>
+    <span class="val" id="v-sup">&mdash;</span>
+  </div>
+
+  <div class="row">
+    <span class="lbl" data-i18n="status">Status</span>
+    <span class="val" id="v-st">detecting firmware...</span>
+  </div>
+
+  <div class="row">
+    <span class="lbl" data-i18n="cache">Cache</span>
+    <span class="val" id="v-cache">&mdash;</span>
+  </div>
+
+  <hr>
+
+  <div id="picker">
+    <div class="ptitle" id="picker-title">Ready</div>
+    <div class="btns" id="btn-container"></div>
+  </div>
+
+  <div id="note"></div>
+
+</div>
+
+<script src="js/i18n.js"></script>
+
+<script>
+(function(){
+
+  function $(id){
+    return document.getElementById(id);
+  }
+
+  function set(id,txt,cls){
+    var e=$(id);
+
+    if(e){
+      e.textContent=txt;
+      e.className="val"+(cls?" "+cls:"");
+    }
+  }
+
+  function setState(t,c){
+    var cls=c==="warn"?"warn":
+            c==="bad"?"err":
+            c==="ok"?"ok":"";
+
+    set("v-st",t,cls);
+  }
+
+  function setCache(t,ok){
+    set("v-cache",t,ok?"ok":"dim");
+  }
+
+  var params=new URLSearchParams(location.search);
+
+  var SUPPORTED={
+    900:1,903:1,904:1,950:1,951:1,960:1,
+    1001:1,1100:1,1150:1,1152:1,1200:1,1202:1,
+    1250:1,1252:1,
+    1300:1,1302:1,1304:1,1350:1,1352:1,
+    1400:1,1402:1,1404:1,1405:1
+  };
+
+  var key=null;
+  var fwnum=null;
+
+  var m=/PlayStation\s+4[\/ ](\d+)\.(\d+)/
+    .exec(navigator.userAgent);
+
+  if(m){
+
+    var ms=parseInt(m[2],16).toString(16);
+
+    if(ms.length<2){
+      ms="0"+ms;
+    }
+
+    key=m[1]+"."+ms;
+
+    fwnum=parseInt(m[1],10)*100+
+          parseInt(ms,10);
+  }
+
+  var forced=params.get("force")==="1";
+
+  var supported=forced||
+    (fwnum!==null&&SUPPORTED[fwnum]===1);
+
+  set("v-fw",key||grT("not_ps4"),key?"ok":"err");
+
+  set(
+    "v-sup",
+    supported?grT("supported"):grT("not_supported"),
+    supported?"ok":"err"
+  );
+
+  setState(grT("detecting_fw"));
+
+  function go(payload){
+
+    setState(grT("loading"),"warn");
+
+    var options=new URLSearchParams(
+      location.search||location.hash.slice(1)
+    );
+
+    if(payload){
+      options.set("payload",payload);
+    }
+
+    var query=options.toString();
+
+    location.replace(
+      "load.html"+(query?"#"+query:"")
+    );
+  }
+
+  function showPicker(isSupported){
+
+    var picker=$("picker");
+    var container=$("btn-container");
+    var ptitle=$("picker-title");
+
+    picker.style.display="block";
+    container.innerHTML="";
+
+    if(!isSupported){
+
+      setState(grT("unsupported_fw"),"err");
+
+      ptitle.textContent=grT(
+        "unsupported_title",
+        {fw:key||"unknown"}
+      );
+
+      var btn=document.createElement("button");
+
+      btn.className="btn ghost";
+      btn.textContent=grT("run_anyway");
+
+      btn.onclick=function(){
+        go();
+      };
+
+      container.appendChild(btn);
+      btn.focus();
+
+    }else{
+
+      setState(grT("ready"),"ok");
+
+      ptitle.textContent=grT("choose_payload");
+
+      var btnGH=document.createElement("button");
+
+      btnGH.className="btn";
+      btnGH.textContent="GoldHEN";
+      btnGH.setAttribute("tabindex","1");
+
+      btnGH.onclick=function(){
+        go("goldhen");
+      };
+
+      var btnHen=document.createElement("button");
+
+      btnHen.className="btn ghost";
+      btnHen.textContent="HEN";
+      btnHen.setAttribute("tabindex","2");
+
+      btnHen.onclick=function(){
+        go("hen");
+      };
+
+      container.appendChild(btnGH);
+      container.appendChild(btnHen);
+
+      btnGH.focus();
+
+      var note=$("note");
+
+      if(note){
+        note.textContent="";
+      }
+
+      function handleNav(e){
+
+        var focused=document.activeElement;
+
+        if(
+          e.key==="ArrowRight"||
+          e.key==="ArrowDown"
+        ){
+
+          e.preventDefault();
+
+          if(focused===btnGH&&!btnHen.disabled){
+            btnHen.focus();
+          }
+
+        }else if(
+          e.key==="ArrowLeft"||
+          e.key==="ArrowUp"
+        ){
+
+          e.preventDefault();
+
+          if(focused===btnHen&&!btnGH.disabled){
+            btnGH.focus();
+          }
+        }
+      }
+
+      btnGH.addEventListener("keydown",handleNav);
+      btnHen.addEventListener("keydown",handleNav);
+    }
+  }
+
+  function promptReload(){
+
+    setState(grT("update_ready"),"warn");
+
+    var picker=$("picker");
+    var container=$("btn-container");
+    var ptitle=$("picker-title");
+
+    picker.style.display="block";
+
+    ptitle.textContent=grT("cache_updated_title");
+
+    container.innerHTML="";
+
+    var btn=document.createElement("button");
+
+    btn.className="btn";
+    btn.textContent=grT("reload_page");
+
+    btn.onclick=function(){
+      location.reload();
+    };
+
+    container.appendChild(btn);
+    btn.focus();
+  }
+
+  var ac=window.applicationCache;
+
+  function cacheReady(){
+
+    setCache(grT("cache_cached"),true);
+
+    showPicker(supported);
+  }
+
+  function cacheError(){
+
+    if(ac.status===ac.IDLE){
+      return cacheReady();
+    }
+
+    setCache(grT("cache_unavailable"),false);
+
+    showPicker(supported);
+  }
+
+  function cacheUpdated(){
+
+    try{
+      ac.swapCache();
+    }catch(e){}
+
+    setCache(grT("cache_updated"),true);
+
+    promptReload();
+  }
+
+  function cacheDownloading(){
+
+    setCache(grT("cache_downloading"),false);
+
+    $("picker").style.display="none";
+  }
+
+  if(!ac){
+
+    setCache(grT("cache_unsupported"),false);
+
+    showPicker(supported);
+
+  }else{
+
+    ac.addEventListener(
+      "downloading",
+      cacheDownloading,
+      false
+    );
+
+    ac.addEventListener(
+      "progress",
+      function(e){
+
+        if(e&&e.total){
+
+          setCache(
+            grT("cache_progress",{
+              n:Math.round(e.loaded/e.total*100)
+            }),
+            false
+          );
+        }
+      },
+      false
+    );
+
+    ac.addEventListener("cached",cacheReady,false);
+    ac.addEventListener("noupdate",cacheReady,false);
+    ac.addEventListener("updateready",cacheUpdated,false);
+    ac.addEventListener("error",cacheError,false);
+    ac.addEventListener("obsolete",cacheError,false);
+
+    if(ac.status===ac.UPDATEREADY){
+
+      cacheUpdated();
+
+    }else if(ac.status===ac.IDLE){
+
+      cacheReady();
+
+    }else if(ac.status===ac.DOWNLOADING){
+
+      cacheDownloading();
+
+    }else if(!navigator.onLine||ac.status===ac.OBSOLETE){
+
+      cacheError();
+
+    }else{
+
+      setCache(grT("cache_checking"),false);
+    }
+  }
+
+  window.grOnLangChange=function(){
+
+    set(
+      "v-fw",
+      key||grT("not_ps4"),
+      key?"ok":"err"
+    );
+
+    set(
+      "v-sup",
+      supported?grT("supported"):grT("not_supported"),
+      supported?"ok":"err"
+    );
+
+    if(
+      $("picker")&&
+      $("picker").style.display!=="none"&&
+      $("picker-title").textContent!==grT("cache_updated_title")
+    ){
+      showPicker(supported);
+    }
+  };
+
+  grApply();
+
+})();
+</script>
+
+</body>
+</html>
